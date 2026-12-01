@@ -9,7 +9,7 @@ function reply(res, status, body) {
 }
 
 function validRole(role) {
-  return ['admin', 'editor', 'viewer'].includes(role);
+  return ['admin', 'editor', 'viewer', 'guest'].includes(role);
 }
 
 export default async function handler(req, res) {
