@@ -1,0 +1,26 @@
+EXMID USER MANAGEMENT — DEPLOYMENT NOTES
+
+Files
+- index_supabase_auth_user_management.html: updated dashboard and administrator-only User Management page.
+- api/admin-users.js: protected Vercel serverless API for listing, creating, updating, activating/deactivating, resetting passwords, and deleting users.
+- package.json: dependency required by the API.
+
+1. Deploy the HTML as the site's index.html (replace the current index.html).
+2. Copy api/admin-users.js into the Vercel project's /api/admin-users.js path.
+3. Merge the @supabase/supabase-js dependency from package.json into the project's package.json. Do not overwrite other existing dependencies/scripts.
+4. In Vercel Project Settings > Environment Variables, configure:
+   SUPABASE_URL=https://xlojgadtjgljfgpsvvwk.supabase.co
+   SUPABASE_ANON_KEY=<your Supabase publishable/anon key>
+   SUPABASE_SERVICE_ROLE_KEY=<your Supabase service_role secret key>
+   Use the existing publishable key for SUPABASE_ANON_KEY if that is the key type shown in your Supabase dashboard. The service-role key must only be stored in Vercel server environment variables, never in HTML or client-side code.
+5. Redeploy the Vercel project after adding the API and environment variables.
+6. Sign in with an active administrator account and open User Management.
+
+Security / behavior
+- The API validates the Supabase access token and independently checks that the caller has an active admin profile.
+- Public sign-up remains disabled; created accounts are confirmed by the administrator and can sign in with the initial password.
+- Roles supported: admin, editor, viewer.
+- Prevents an administrator from deleting/deactivating/demoting the last active administrator, and prevents self-delete/self-deactivation through the UI/API.
+- Existing user_profiles table must include id, display_name, role, is_active, created_at. The SQL setup previously supplied for this dashboard creates/adds these fields.
+- Account deletion is permanent. Password reset sets a new password directly; communicate the new password securely to the user.
+- The dashboard's bridge editing permissions are not automatically enforced by role in this update; this API secures user administration only. Apply role checks to bridge write operations separately if required.
