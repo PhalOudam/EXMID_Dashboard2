@@ -942,7 +942,7 @@
 .event-kpi-card:hover{border-color:#8ba5c8;transform:translateY(-1px)}
 .event-kpi-card strong{font-size:30px;line-height:1.15}.event-kpi-label{font-size:10px;font-weight:800;letter-spacing:.055em;color:#18794e}
 .event-kpi-card.concern .event-kpi-label{color:#b42318}.event-kpi-card small{font-size:11px;color:var(--ink-soft);line-height:1.45}
-.event-summary-modal{display:none;position:fixed;inset:0;background:#081a32a8;z-index:10050;padding:22px;overflow:auto;align-items:center;justify-content:center}
+.event-summary-modal{display:none;position:fixed;inset:0;background:#081a32a8;z-index:10080;padding:22px;overflow:auto;align-items:center;justify-content:center}
 .event-summary-modal.open{display:flex}.event-summary-dialog{width:min(900px,100%);max-height:85vh;overflow:auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 18px 55px #0003}
 .event-summary-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
 .event-summary-head h3{margin:0;color:var(--navy-950)}.event-summary-head p{margin:5px 0 0;color:var(--ink-soft);font-size:12px}
@@ -956,7 +956,7 @@
 .event-photo-caption-input{margin-top:5px}.event-photo-caption-input label{font-size:10px;color:var(--ink-soft)}.event-photo-caption-input input{width:100%;padding:6px;border:1px solid var(--line);border-radius:5px;font-size:11px}
 
 
-#eventPhotoModal{z-index:10060}.event-kpi-grid{align-items:stretch}
+#eventPhotoModal{z-index:10090}.event-kpi-grid{align-items:stretch}
 .event-kpi-card{min-height:170px}
 .condition-distribution-card{cursor:default;gap:9px}
 .event-kpi-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -1036,7 +1036,25 @@
 .profile-field input{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;font:13px Inter,sans-serif}
 .profile-message{min-height:18px;font-size:11px;margin-top:8px}
 .dm-row-clickable{cursor:pointer}.dm-row-clickable:hover{background:#edf4ff!important}
-body[data-exmid-role="guest"] .pin,body[data-exmid-role="guest"] tbody tr{pointer-events:none;cursor:default}
+body[data-exmid-role="guest"] #bridgeSearchWrap{display:none!important}
+body[data-exmid-role="guest"] .filter-field:has(#bridgeSearchWrap){display:none!important}
+body[data-exmid-role="guest"] .pin,body[data-exmid-role="guest"] tbody tr,
+body[data-exmid-role="guest"] .active-event-preview-row,
+body[data-exmid-role="guest"] .condition-dist-row,
+body[data-exmid-role="guest"] #viewAllActiveEvents,
+body[data-exmid-role="guest"] #concernBridgeCard{pointer-events:none!important;cursor:default!important}
+body[data-exmid-role="guest"] .active-event-preview-row:hover,
+body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!important}
+/* Activity Logs is a full-width audit workspace, not a two-column form/list layout. */
+#dataManagementPage.logs-view .dm-grid{grid-template-columns:minmax(0,1fr)}
+.event-resolution-field{border-left:3px solid #18794e;padding-left:10px;background:#f4fbf7;border-radius:5px}
+#dataManagementPage.logs-view .dm-grid>.dm-panel:first-child{display:none!important}
+#dataManagementPage.logs-view .dm-table-wrap{width:100%;overflow-x:auto}
+#dataManagementPage.logs-view .dm-table{width:100%;min-width:850px;font-size:12px}
+#dataManagementPage.logs-view .dm-table th,#dataManagementPage.logs-view .dm-table td{padding:12px 14px;line-height:1.45}
+#dataManagementPage.logs-view .dm-toolbar{width:100%}
+#dataManagementPage.logs-view #dmSearch{flex:0 1 340px}
+
 @media(max-width:700px){.header-actions{justify-content:flex-start}.header-right{align-items:flex-start}.record-meta-grid,.profile-form-grid{grid-template-columns:1fr}.profile-field.full{grid-column:auto}}
 
 </style>
@@ -1117,18 +1135,18 @@ body[data-exmid-role="guest"] .pin,body[data-exmid-role="guest"] tbody tr{pointe
         <input
             type="password"
             id="newPassword"
-            placeholder="Create new password (up to 8 characters)"
+            placeholder="Create a password (minimum 8 characters)"
             autocomplete="new-password"
-            maxlength="8"
+            minlength="8"
             required
         >
 
         <input
             type="password"
             id="confirmPassword"
-            placeholder="Confirm new password"
+            placeholder="Confirm password (minimum 8 characters)"
             autocomplete="new-password"
-            maxlength="8"
+            minlength="8"
             required
         >
 
@@ -1162,7 +1180,7 @@ body[data-exmid-role="guest"] .pin,body[data-exmid-role="guest"] tbody tr{pointe
         title="Click to refresh page"
     >
 
-    <h2>Mega Bridge Inventory Dashboard (V.01)</h2>
+    <h2>Mega Bridge Inventory Dashboard (V.02)</h2>
     </div>
 
     <p class="dept">MINISTRY OF PUBLIC WORKS AND TRANSPORT</p>
@@ -1301,7 +1319,7 @@ body[data-exmid-role="guest"] .pin,body[data-exmid-role="guest"] tbody tr{pointe
       <form id="adminCreateUserForm" autocomplete="off">
         <div class="admin-form-field"><label for="newUserName">FULL NAME</label><input id="newUserName" type="text" placeholder="e.g. Dara Sok" autocomplete="off" required maxlength="120"></div>
         <div class="admin-form-field"><label for="newUserEmail">EMAIL ADDRESS</label><input id="newUserEmail" type="email" placeholder="name@mpwt.gov.kh" autocomplete="off" required maxlength="254"></div>
-        <div class="admin-form-field"><label for="newUserPassword">INITIAL PASSWORD (MAX. 8 CHARACTERS)</label><input id="newUserPassword" type="password" placeholder="Set a password (up to 8 characters)" autocomplete="new-password" maxlength="8" required></div>
+        <div class="admin-form-field"><label for="newUserPassword">INITIAL PASSWORD (MIN. 8 CHARACTERS)</label><input id="newUserPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required></div>
         <div class="admin-form-field"><label for="newUserRole">ACCESS ROLE</label><select id="newUserRole"><option value="guest">Guest — Dashboard only</option><option value="viewer">Viewer — View records and reports</option><option value="editor">Editor — Manage bridge records</option><option value="admin">Admin — System administration</option></select></div>
         <button class="admin-primary-btn" id="adminCreateUserButton" type="submit">Create User</button>
         <div class="admin-form-error" id="adminCreateMessage" role="status" aria-live="polite"></div>
@@ -1323,8 +1341,8 @@ body[data-exmid-role="guest"] .pin,body[data-exmid-role="guest"] tbody tr{pointe
       <div class="profile-form-grid">
         <div class="profile-field full"><label for="profileDisplayName">DISPLAY NAME</label><input id="profileDisplayName" maxlength="120" required></div>
         <div class="profile-field full"><label for="profileEmail">ACCOUNT EMAIL (READ ONLY)</label><input id="profileEmail" readonly></div>
-        <div class="profile-field"><label for="profileNewPassword">NEW PASSWORD (MAX. 8 CHARACTERS)</label><input id="profileNewPassword" type="password" maxlength="8" autocomplete="new-password" placeholder="Up to 8 characters; leave blank to keep current password"></div>
-        <div class="profile-field"><label for="profileConfirmPassword">CONFIRM NEW PASSWORD</label><input id="profileConfirmPassword" type="password" maxlength="8" autocomplete="new-password" placeholder="Re-enter new password"></div>
+        <div class="profile-field"><label for="profileNewPassword">NEW PASSWORD (MIN. 8 CHARACTERS)</label><input id="profileNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters; leave blank to keep current password"></div>
+        <div class="profile-field"><label for="profileConfirmPassword">CONFIRM NEW PASSWORD</label><input id="profileConfirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter new password"></div>
       </div>
       <div class="dm-actions"><button class="dm-btn primary" id="profileSave" type="submit">Save Profile</button></div>
       <div id="profileMessage" class="profile-message" role="status"></div>
@@ -1472,7 +1490,7 @@ body[data-exmid-role="guest"] .pin,body[data-exmid-role="guest"] tbody tr{pointe
         </div>
         <svg id="mapSvg" viewBox="0 0 600 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;"></svg>
       </div>
-      <div class="map-note">Plotted from actual coordinates · scroll to zoom, drag to pan · click a pin or row for details</div>
+      <div class="map-note">Plotted from actual coordinates · scroll to zoom, drag to pan · bridge locations update with the dashboard filters</div>
     </div>
   </div>
 
@@ -2307,7 +2325,7 @@ async function renderBridgeEventHistory(result){
   el.querySelectorAll('.event-attachment-link').forEach(link=>link.addEventListener('click',e=>e.stopPropagation()));
   el.querySelectorAll('[data-event-record-id]').forEach(row=>row.addEventListener('click',()=>openEventRecordDetail(row.dataset.eventRecordId)));
 }
-function openEventPhoto(url,caption){const m=document.getElementById('eventPhotoModal');document.getElementById('eventPhotoModalImage').src=url;document.getElementById('eventPhotoModalCaption').textContent=caption||'';m.classList.add('open');m.setAttribute('aria-hidden','false');}
+function openEventPhoto(url,caption){const m=document.getElementById('eventPhotoModal');if(m.parentElement!==document.body)document.body.appendChild(m);document.getElementById('eventPhotoModalImage').src=url;document.getElementById('eventPhotoModalCaption').textContent=caption||'';m.classList.add('open');m.setAttribute('aria-hidden','false');}
 function closeEventPhoto(){const m=document.getElementById('eventPhotoModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');document.getElementById('eventPhotoModalImage').src='';}
 document.getElementById('eventPhotoClose')?.addEventListener('click',closeEventPhoto);
 document.getElementById('eventPhotoModal')?.addEventListener('click',e=>{if(e.target.id==='eventPhotoModal')closeEventPhoto();});
@@ -2445,12 +2463,18 @@ async function loadDashboardData(){
   dashboardDataLoading=true;
   const stamp=document.getElementById('dateStamp');stamp.textContent='Loading bridge inventory from database…';
   try{
+    const isGuest=window.exmidCurrentProfile?.role==='guest';
     let result=await client.from('bridge_inventory_with_age').select('*').order('bridge_id');
-    if(result.error)result=await client.from('bridge_inventory').select('*').order('bridge_id');
+    if(result.error&&!isGuest)result=await client.from('bridge_inventory').select('*').order('bridge_id');
     if(result.error)throw result.error;
-    const detailResult=await client.from('bridge_details').select('*');
+    let detailResult=isGuest?{data:[],error:null}:await client.from('bridge_details').select('*');
     if(detailResult.error)console.warn('Bridge details could not be loaded:',detailResult.error.message);
     const details=new Map((detailResult.data||[]).map(d=>[d.bridge_id,d]));
+    if(isGuest){
+      const mapResult=await client.from('bridge_map_points').select('bridge_id,latitude,longitude');
+      if(mapResult.error)throw new Error(`Guest map coordinates could not be loaded: ${mapResult.error.message}`);
+      (mapResult.data||[]).forEach(point=>details.set(point.bridge_id,{latitude:point.latitude,longitude:point.longitude}));
+    }
     bridges=(result.data||[]).map(row=>normalizeBridge(row,details.get(row.bridge_id)||{}));
     if(!bridges.length)throw new Error('No bridge inventory records were returned by Supabase.');
     populateFilters();render();dashboardDataLoaded=true;loadBridgeEventSummary();
@@ -2533,7 +2557,7 @@ async function loadBridgeEventSummary(){
 }
 function openConditionResults(condition){
   if(window.exmidCurrentProfile?.role==='guest')return;
- const modal=document.getElementById('eventSummaryModal'),title=document.getElementById('eventSummaryTitle'),sub=document.getElementById('eventSummarySubtitle'),content=document.getElementById('eventSummaryContent');
+ const modal=document.getElementById('eventSummaryModal');if(modal.parentElement!==document.body)document.body.appendChild(modal);const title=document.getElementById('eventSummaryTitle'),sub=document.getElementById('eventSummarySubtitle'),content=document.getElementById('eventSummaryContent');
  const rows=latestYearInspectionRows.filter(r=>conditionLabel(r)===condition).sort((a,b)=>String(a.bridge_id).localeCompare(String(b.bridge_id)));
  title.textContent=`Inspection Results · ${condition}`;sub.textContent=`${rows.length} bridge${rows.length===1?'':'s'} · Latest inspection year ${latestYearValue||'—'} · Select a row to open the bridge inspection history`;
  content.innerHTML=rows.length?`<p class="condition-result-note">The table shows the latest inspection record for each bridge in the most recent inspection year available in the database.</p><div class="dm-table-wrap"><table class="event-summary-table"><thead><tr><th>Bridge ID</th><th>Bridge Name</th><th>Inspection Date</th><th>Level / Type</th><th>Condition</th><th>Inspection Summary</th><th>Recommendation</th></tr></thead><tbody>${rows.map(r=>{const b=bridges.find(x=>String(x.id)===String(r.bridge_id));return `<tr class="condition-result-row" data-bridge-id="${escapeHtml(r.bridge_id)}"><td><strong>${escapeHtml(r.bridge_id)}</strong></td><td>${escapeHtml(b?.name||'')}</td><td>${escapeHtml(r.inspection_date||r.inspection_year||(r.__noInspectionInLatestYear?'No inspection in latest year':'—'))}</td><td>${escapeHtml([r.inspection_level,r.inspection_type].filter(Boolean).join(' / ')||'—')}</td><td>${escapeHtml(conditionLabel(r))}${r.overall_condition_score!=null?`<br><small>Rating score: ${escapeHtml(r.overall_condition_score)}</small>`:''}</td><td>${escapeHtml(r.inspection_summary||(r.__noInspectionInLatestYear?'No inspection record for this bridge in the latest inspection year.':'—'))}</td><td>${escapeHtml(r.recommendations||'—')}</td></tr>`;}).join('')}</tbody></table></div>`:'<p>No matching inspection results.</p>';
@@ -2541,7 +2565,8 @@ function openConditionResults(condition){
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
 }
 function openEventSummary(mode){if(window.exmidCurrentProfile?.role==='guest')return;
- const modal=document.getElementById('eventSummaryModal'),title=document.getElementById('eventSummaryTitle'),sub=document.getElementById('eventSummarySubtitle'),content=document.getElementById('eventSummaryContent');
+ const modal=document.getElementById('eventSummaryModal');if(modal.parentElement!==document.body)document.body.appendChild(modal);
+ const title=document.getElementById('eventSummaryTitle'),sub=document.getElementById('eventSummarySubtitle'),content=document.getElementById('eventSummaryContent');
  const active=dashboardEventRows.filter(eventIsActive).sort((a,b)=>String(b.event_date||'').localeCompare(String(a.event_date||'')));
  title.textContent='Bridges with Active Events';sub.textContent=`${new Set(active.map(e=>String(e.bridge_id))).size} distinct bridges · ${active.length} unresolved event records · Select an event to view its details`;
  content.innerHTML=active.length?`<div class="dm-table-wrap"><table class="event-summary-table"><thead><tr><th>Bridge ID / Name</th><th>Event Date</th><th>Event Type / Title</th><th>Severity</th><th>Status</th></tr></thead><tbody>${active.map(e=>{const b=bridges.find(x=>String(x.id)===String(e.bridge_id));return `<tr class="event-click-row" data-event-id="${escapeHtml(e.id)}"><td><strong>${escapeHtml(e.bridge_id||'—')}</strong><br>${escapeHtml(b?.name||e.bridge_name||'')}</td><td>${escapeHtml(e.event_date||'—')}</td><td><strong>${escapeHtml(e.event_type||'Event')}</strong><br>${escapeHtml(e.event_title||'')}</td><td>${escapeHtml(e.severity||'—')}</td><td><span class="event-status-pill">${escapeHtml(e.event_status||'Open')}</span></td></tr>`;}).join('')}</tbody></table></div>`:'<p>No active event records.</p>';
@@ -2556,7 +2581,7 @@ async function openEventRecordDetail(eventId){
  title.textContent=e.event_id||e.event_title||e.event_type||'Event Details';
  const b=bridges.find(x=>String(x.id)===String(e.bridge_id));sub.textContent=`${b?.name||e.bridge_id||'Bridge not identified'} · ${e.event_date||'Date not recorded'}`;
  content.innerHTML='<div class="event-kpi-empty">Loading event details and attachments…</div>';
- const modal=document.getElementById('eventSummaryModal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+ const modal=document.getElementById('eventSummaryModal');if(modal.parentElement!==document.body)document.body.appendChild(modal);modal.classList.add('open');modal.setAttribute('aria-hidden','false');
  const client=window.exmidSupabase;let attachments=[];
  if(client){const res=await client.from('bridge_event_attachments').select('*').eq('event_id',e.id);if(!res.error){attachments=await Promise.all((res.data||[]).map(async a=>{const {data,error}=await client.storage.from(a.storage_bucket||'bridge-event-attachments').createSignedUrl(a.file_path,3600);return {...a,signedUrl:error?null:data?.signedUrl||null};}));}}
  const actorIds=[e.created_by,e.updated_by].filter(Boolean);if(actorIds.length){const {data:actors}=await client.from('user_profiles').select('id,display_name').in('id',actorIds);const actorMap=new Map((actors||[]).map(a=>[a.id,a.display_name]));e.created_by_name=actorMap.get(e.created_by)||e.created_by;e.updated_by_name=actorMap.get(e.updated_by)||e.updated_by;}
@@ -2564,7 +2589,7 @@ async function openEventRecordDetail(eventId){
  const docs=attachments.filter(a=>!photos.includes(a));
  const photoHtml=photos.length?`<h4>Event Photographs</h4><div class="event-photo-gallery">${photos.map(a=>a.signedUrl?`<button type="button" class="event-photo-thumb" data-event-photo="${escapeHtml(a.signedUrl)}" data-event-caption="${escapeHtml(a.caption||a.file_name||'Event photograph')}"><img src="${escapeHtml(a.signedUrl)}" alt="${escapeHtml(a.caption||a.file_name||'Event photograph')}"><span>${escapeHtml(a.caption||a.file_name||'Event photograph')}</span></button>`:'').join('')}</div>`:'<p class="empty-note">No event photographs attached.</p>';
  const docsHtml=docs.length?`<h4>Supporting Documents</h4><div class="event-attachment-list">${docs.map(a=>a.signedUrl?`<a class="event-attachment-link" href="${escapeHtml(a.signedUrl)}" target="_blank" rel="noopener">📎 ${escapeHtml(a.file_name||'Document')}</a>`:`<span>${escapeHtml(a.file_name||'Document')} (not available)</span>`).join('')}</div>`:'<p class="empty-note">No supporting documents attached.</p>';
- content.innerHTML=`<div class="event-detail-grid">${[['Bridge ID',e.bridge_id],['Bridge Name',b?.name||e.bridge_name],['Event Date',e.event_date],['Event Type',e.event_type],['Severity',e.severity],['Status',e.event_status],['Affected Components',e.affected_components],['Description',e.description],['Observed Impact',e.observed_impact],['Immediate Action',e.immediate_action],['Follow-up Action',e.follow_up_action],['Created By',e.created_by_name||e.created_by],['Last Updated By',e.updated_by_name||e.updated_by],['Created At',e.created_at],['Updated At',e.updated_at]].map(([k,v])=>`<div class="event-detail-field ${['Description','Affected Components','Observed Impact','Immediate Action','Follow-up Action'].includes(k)?'full':''}"><div class="label">${escapeHtml(k)}</div><div class="value">${escapeHtml(v||'—')}</div></div>`).join('')}</div>${photoHtml}${docsHtml}`;
+ content.innerHTML=`<div class="event-detail-grid">${[['Bridge ID',e.bridge_id],['Bridge Name',b?.name||e.bridge_name],['Event Date',e.event_date],['Event Type',e.event_type],['Severity',e.severity],['Status',e.event_status],['Affected Components',e.affected_components],['Description',e.description],['Observed Impact',e.observed_impact],['Immediate Action',e.immediate_action],['Follow-up Action',e.follow_up_action],['Resolution / Solution',e.resolution_description],['Resolution Date',e.resolution_date],['Resolution Verification / Remarks',e.resolution_remarks],['Created By',e.created_by_name||e.created_by],['Last Updated By',e.updated_by_name||e.updated_by],['Created At',e.created_at],['Updated At',e.updated_at]].map(([k,v])=>`<div class="event-detail-field ${['Description','Affected Components','Observed Impact','Immediate Action','Follow-up Action','Resolution / Solution','Resolution Verification / Remarks'].includes(k)?'full':''}"><div class="label">${escapeHtml(k)}</div><div class="value">${escapeHtml(v||'—')}</div></div>`).join('')}</div>${photoHtml}${docsHtml}`;
  content.querySelectorAll('[data-event-photo]').forEach(btn=>btn.addEventListener('click',()=>openEventPhoto(btn.dataset.eventPhoto,btn.dataset.eventCaption)));
 }
 document.getElementById('eventSummaryClose')?.addEventListener('click',closeEventSummary);
@@ -2797,7 +2822,7 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
   form.addEventListener('submit',async e=>{
     e.preventDefault(); if(!isAdmin()) return;
     const button=document.getElementById('adminCreateUserButton'),initialPassword=document.getElementById('newUserPassword').value;
-    if(initialPassword.length>8){createMessage.textContent='Password must not exceed 8 characters.';return;}
+    if(initialPassword.length<8){createMessage.textContent='Password must contain at least 8 characters.';return;}
     button.disabled=true;createMessage.className='admin-form-error';createMessage.textContent='Creating account…';
     try{
       await api('POST',{display_name:document.getElementById('newUserName').value.trim(),email:document.getElementById('newUserEmail').value.trim(),password:initialPassword,role:document.getElementById('newUserRole').value});
@@ -2817,7 +2842,7 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
         if(user.id===window.exmidCurrentUser?.id && user.is_active){alert('You cannot deactivate your own administrator account.');return;}
         await api('PATCH',{id,is_active:!user.is_active});
       } else if(action==='password'){
-        const password=prompt('Enter a new password (maximum 8 characters):');if(password===null)return;if(password.length>8){alert('Password must not exceed 8 characters.');return;}if(!password.length){alert('Please enter a password.');return;}await api('PATCH',{id,password});alert('Password reset successfully.');
+        const password=prompt('Enter a new password (minimum 8 characters):');if(password===null)return;if(password.length<8){alert('Password must contain at least 8 characters.');return;}await api('PATCH',{id,password});alert('Password reset successfully.');
       } else if(action==='delete'){
         if(user.id===window.exmidCurrentUser?.id){alert('You cannot delete your own account.');return;}
         if(!confirm(`Permanently delete ${user.email}? This cannot be undone.`))return;await api('DELETE',{id});
@@ -2851,7 +2876,7 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
  inspections:{table:'inspection_records',title:'Inspection Records',pk:'id',cols:['bridge_id','inspection_date','inspection_year','inspection_type','inspection_level','inspected_by','inspection_organization','overall_condition_rating','overall_condition_score','inspection_summary','recommendations','report_number','report_status','next_inspection_date','source_reference','remarks'],labels:['Bridge ID','Inspection Date','Inspection Year','Inspection Type','Inspection Level','Inspected By','Organization','Overall Condition Rating','Overall Condition Score','Inspection Summary','Recommendations','Report Number','Report Status','Next Inspection Date','Source Reference','Remarks'],list:['bridge_id','inspection_year','inspection_level','overall_condition_rating']},
  maintenance:{table:'maintenance_records',title:'Maintenance Records',pk:'id',cols:['bridge_id','maintenance_date','maintenance_year','maintenance_type','work_category','work_description','location_or_component','quantity','unit','estimated_cost','actual_cost','currency','funding_source','contractor','status','reference_number','remarks','source_reference'],labels:['Bridge ID','Maintenance Date','Maintenance Year','Maintenance Type','Work Category','Work Description','Location / Component','Quantity','Unit','Estimated Cost','Actual Cost','Currency','Funding Source','Contractor','Status','Reference Number','Remarks','Source Reference'],list:['bridge_id','maintenance_year','work_category','quantity','unit']},
  photos:{table:'bridge_photos',title:'Bridge Photos',pk:'id',cols:['bridge_id','photo_category','file_name','storage_bucket','file_path','mime_type','description','display_order','is_primary','source_reference'],labels:['Bridge ID','Photo Category','File Name','Storage Bucket','Storage File Path','MIME Type','Description','Display Order','Primary Photo','Source Reference'],list:['bridge_id','photo_category','file_name','description']},
- events:{table:'bridge_events',title:'Significant Event Register',pk:'id',cols:['bridge_id','event_date','event_type','event_title','description','severity','affected_components','observed_impact','immediate_action','follow_up_action','event_status'],labels:['Bridge ID','Event Date','Event Type','Event Title','Description','Severity','Affected Components','Observed Impact','Immediate Action','Follow-up Action','Event Status'],list:['event_id','bridge_id','event_date','event_type','event_title','severity','event_status','created_by_name','updated_by_name'],required:['bridge_id','event_date','event_type','event_title']},
+ events:{table:'bridge_events',title:'Significant Event Register',pk:'id',cols:['bridge_id','event_date','event_type','event_title','description','severity','affected_components','observed_impact','immediate_action','follow_up_action','event_status','resolution_description','resolution_date','resolution_remarks'],labels:['Bridge ID','Event Date','Event Type','Event Title','Description','Severity','Affected Components','Observed Impact','Immediate Action','Follow-up Action','Event Status','Resolution / Solution Description','Resolution Date','Resolution Verification / Remarks'],list:['event_id','bridge_id','event_date','event_type','event_title','severity','event_status','created_by_name','updated_by_name'],required:['bridge_id','event_date','event_type','event_title']},
   logs:{table:'user_activity_logs',title:'User Activity Logs',pk:'id',cols:['created_at','actor_name','operation','table_name','record_id','summary'],labels:['Date / Time','User','Action','Table','Record ID','Summary'],list:['created_at','actor_name','operation','table_name','record_id','summary'],readonly:true}
  };
  function msg(id,text,kind=''){const e=$(id);e.textContent=text;e.className='dm-msg '+kind;}
@@ -2882,16 +2907,17 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
  document.querySelectorAll('[data-dm-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.dmTab)));
  $('dmRefresh').addEventListener('click',async()=>{await loadBridgeOptions();await loadRows();});$('dmClear').addEventListener('click',()=>resetForm());$('dmSearch').addEventListener('input',()=>{pageNo=1;renderRows();});
  $('dmPageSize').addEventListener('change',e=>{pageSize=Number(e.target.value)||10;pageNo=1;renderRows();});$('dmPrevPage').addEventListener('click',()=>{if(pageNo>1){pageNo--;renderRows();}});$('dmNextPage').addEventListener('click',()=>{pageNo++;renderRows();});
- function switchTab(t){if(t==='logs'&&!isAdmin())return;tab=t;editingId=null;sortKey=configs[t].list[0];sortDir=1;pageNo=1;document.querySelectorAll('[data-dm-tab]').forEach(b=>b.classList.toggle('active',b.dataset.dmTab===t));$('dmListTitle').textContent=configs[t].title;$('dmFormTitle').textContent=t==='logs'?'Activity Log Details':'Add / Edit '+configs[t].title;$('dmSearch').value='';const formPanel=$('dmForm')?.closest('.dm-panel');if(formPanel)formPanel.style.display=configs[t].readonly?'none':'';buildForm();loadRows();}
+ function switchTab(t){if(t==='logs'&&!isAdmin())return;tab=t;document.getElementById('dataManagementPage').classList.toggle('logs-view',t==='logs');editingId=null;sortKey=configs[t].list[0];sortDir=1;pageNo=1;document.querySelectorAll('[data-dm-tab]').forEach(b=>b.classList.toggle('active',b.dataset.dmTab===t));$('dmListTitle').textContent=configs[t].title;$('dmFormTitle').textContent=t==='logs'?'Activity Log Details':'Add / Edit '+configs[t].title;$('dmSearch').value='';const formPanel=$('dmForm')?.closest('.dm-panel');if(formPanel)formPanel.style.display=configs[t].readonly?'none':'';buildForm();loadRows();}
  function buildForm(data={}){const c=configs[tab];if(c.readonly){$('dmFields').innerHTML='';return;}$('dmFields').innerHTML=c.cols.map((k,i)=>{const v=data[k]??'';if(k==='bridge_id')return `<div class="dm-field"><label>${c.labels[i]}</label>${tab==='bridges'?`<input name="bridge_id" type="text" value="${esc(v)}" required>`:bridgeSelectHtml(v)}</div>`;
  const opts=tab==='events'&&k==='event_type'?['Flood','Collision','Fire','Earthquake','Scour','Vessel Impact','Extreme Weather','Overloading','Vandalism','Other']:tab==='events'&&k==='severity'?['Low','Moderate','High','Critical']:tab==='events'&&k==='event_status'?['Open','Under Investigation','Monitoring','Resolved']:null;
  if(opts)return `<div class="dm-field"><label>${c.labels[i]}</label><select name="${k}" ${c.required?.includes(k)?'required':''}><option value="">Select…</option>${opts.map(o=>`<option value="${esc(o)}" ${String(v)===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
  if(k==='is_primary')return `<div class="dm-field"><label>${c.labels[i]}</label><select name="${k}"><option value="false" ${String(v)!=='true'?'selected':''}>No</option><option value="true" ${String(v)==='true'?'selected':''}>Yes</option></select></div>`;
- const isLong=tab==='events'&&['description','affected_components','observed_impact','immediate_action','follow_up_action'].includes(k);
- if(isLong)return `<div class="dm-field"><label>${c.labels[i]}</label><textarea name="${k}" rows="3">${esc(v)}</textarea></div>`;
+ const isLong=tab==='events'&&['description','affected_components','observed_impact','immediate_action','follow_up_action','resolution_description','resolution_remarks'].includes(k);
+ if(isLong)return `<div class="dm-field ${['resolution_description','resolution_date','resolution_remarks'].includes(k)?'event-resolution-field':''}" ${['resolution_description','resolution_date','resolution_remarks'].includes(k)?'data-resolution-field style="display:none"':''}><label>${c.labels[i]}</label><textarea name="${k}" rows="3">${esc(v)}</textarea></div>`;
+ if(tab==='events'&&k==='resolution_date')return `<div class="dm-field event-resolution-field" data-resolution-field style="display:none"><label>${c.labels[i]}</label><input name="${k}" type="date" value="${esc(v)}"></div>`;
  let type=/date/.test(k)?'date':(/quantity|cost|score|length|width|span|distance|year|order|latitude|longitude|clearance/.test(k)?'number':'text');
  return `<div class="dm-field"><label>${c.labels[i]}</label><input name="${k}" type="${type}" ${type==='number'?'step="any"':''} value="${esc(v)}" ${c.required?.includes(k)?'required':''}></div>`;
- }).join('')+(tab==='photos'?'<div class="dm-field"><label>Upload Image File (optional)</label><input id="dmPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"></div>':tab==='events'?'<div class="dm-field"><label>Event Photographs (multiple)</label><input id="dmEventPhotos" type="file" multiple accept="image/jpeg,image/png,image/webp"><div id="dmEventPhotoCaptions"></div></div><div class="dm-field"><label>Supporting Documents (multiple)</label><input id="dmEventDocs" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx"></div><div class="dm-note">Photographs and documents are stored privately. Add a caption for each photograph to describe the observed condition or action.</div>':'');if($('dmBridgeId'))$('dmBridgeId').addEventListener('change',populateBridgeFields);if(tab==='events')$('dmEventPhotos')?.addEventListener('change',e=>{const box=$('dmEventPhotoCaptions');box.innerHTML=Array.from(e.target.files||[]).map((f,i)=>`<div class="event-photo-caption-input"><label>${esc(f.name)} — Caption</label><input type="text" data-photo-caption="${i}" placeholder="e.g. Scour around pier P3"></div>`).join('');});}
+ }).join('')+(tab==='photos'?'<div class="dm-field"><label>Upload Image File (optional)</label><input id="dmPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"></div>':tab==='events'?'<div class="dm-field"><label data-event-photo-label>Event Photographs (maximum 5 per registration/update)</label><input id="dmEventPhotos" type="file" multiple accept="image/jpeg,image/png,image/webp"><div id="dmEventPhotoCount" class="dm-sub">0 / 5 photos selected</div><div id="dmEventPhotoCaptions"></div></div><div class="dm-field"><label data-event-doc-label>Supporting Documents (multiple)</label><input id="dmEventDocs" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx"></div><div class="dm-note">Photos are limited to five per registration or update. Supporting documents are not included in the photo limit. All attachments are stored privately.</div>':'');if($('dmBridgeId'))$('dmBridgeId').addEventListener('change',populateBridgeFields);if(tab==='events'){const status=$('dmFields').querySelector('[name=event_status]'),toggleResolution=()=>{const resolved=String(status?.value||'').toLowerCase()==='resolved';$('dmFields').querySelectorAll('[data-resolution-field]').forEach(el=>el.style.display=resolved?'':'none');const photoLabel=$('dmFields').querySelector('[data-event-photo-label]'),docLabel=$('dmFields').querySelector('[data-event-doc-label]');if(photoLabel)photoLabel.textContent=resolved?'After-repair / Resolution Photographs (maximum 5)':'Event Photographs (maximum 5 per registration/update)';if(docLabel)docLabel.textContent=resolved?'Resolution Supporting Documents':'Supporting Documents';};status?.addEventListener('change',toggleResolution);toggleResolution();$('dmEventPhotos')?.addEventListener('change',e=>{const files=Array.from(e.target.files||[]);if(files.length>5){e.target.value='';$('dmEventPhotoCount').textContent='0 / 5 photos selected';msg('dmFormMsg','You can upload a maximum of 5 photos per event registration or update.','error');return;}if($('dmEventPhotoCount'))$('dmEventPhotoCount').textContent=`${files.length} / 5 photos selected`;const box=$('dmEventPhotoCaptions');box.innerHTML=files.map((f,i)=>`<div class="event-photo-caption-input"><label>${esc(f.name)} — Caption</label><input type="text" data-photo-caption="${i}" placeholder="e.g. Scour around pier P3"></div>`).join('');});}}
  function resetForm(){editingId=null;buildForm();$('dmFormTitle').textContent='Add / Edit '+configs[tab].title;$('dmSave').textContent='Save Record';msg('dmFormMsg','');}
  async function loadRows(){const c=configs[tab];if(tab==='logs'&&!isAdmin())return;msg('dmListMsg','Loading records…');const orderCol=c.pk==='id'?'created_at':c.pk;try{rows=await fetchAllRows(c.table,orderCol);if(tab==='logs'){const ids=[...new Set(rows.map(r=>r.actor_id).filter(Boolean))];if(ids.length){const {data:profiles}=await client.from('user_profiles').select('id,display_name').in('id',ids);const names=new Map((profiles||[]).map(p=>[p.id,p.display_name]));rows=rows.map(r=>({...r,actor_name:names.get(r.actor_id)||r.actor_email||r.actor_id||'System',summary:r.summary||r.record_label||''}));}}else if(tab==='events'){const ids=[...new Set(rows.flatMap(r=>[r.created_by,r.updated_by]).filter(Boolean))];if(ids.length){const {data:profiles}=await client.from('user_profiles').select('id,display_name').in('id',ids);const names=new Map((profiles||[]).map(p=>[p.id,p.display_name]));rows=rows.map(r=>({...r,created_by_name:names.get(r.created_by)||r.created_by||'—',updated_by_name:names.get(r.updated_by)||r.updated_by||'—'}));}}pageNo=1;renderRows();msg('dmListMsg',`${rows.length.toLocaleString()} records loaded.`,'ok');}catch(error){rows=[];renderRows();msg('dmListMsg',error.message,'error');}}
  function compareValues(a,b){if(a==null&&b==null)return 0;if(a==null)return 1;if(b==null)return -1;const na=Number(a),nb=Number(b);if(String(a).trim()!==''&&String(b).trim()!==''&&Number.isFinite(na)&&Number.isFinite(nb))return na-nb;return String(a).localeCompare(String(b),undefined,{numeric:true,sensitivity:'base'});}
@@ -2902,7 +2928,7 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
   $('recordDetailClose').addEventListener('click',closeRecordDetail);
   $('recordDetailModal').addEventListener('click',e=>{if(e.target.id==='recordDetailModal')closeRecordDetail();});
   function editRow(id){if(!canEdit())return;const c=configs[tab],r=rows.find(x=>String(x[c.pk])===String(id));if(!r)return;editingId=id;buildForm(r);$('dmFormTitle').textContent='Edit '+c.title;$('dmSave').textContent='Update Record';msg('dmFormMsg','Editing selected record.');}
- $('dmForm').addEventListener('submit',async e=>{e.preventDefault();if(!canEdit())return msg('dmFormMsg','Your role does not permit editing.','error');const c=configs[tab],fd=new FormData(e.currentTarget),payload={};for(const k of c.cols){let v=fd.get(k);if(v===null||v==='')payload[k]=null;else if(['is_primary'].includes(k))payload[k]=v==='true';else if(/quantity|cost|score|length|width|span|distance|year|order|latitude|longitude|clearance/.test(k))payload[k]=Number(v);else payload[k]=v;}if(!editingId&&c.pk==='id')delete payload.id;if(tab==='photos'){const file=$('dmPhotoFile')?.files?.[0];if(file){if(!payload.bridge_id)return msg('dmFormMsg','Bridge ID is required before uploading a photo.','error');const bucket=payload.storage_bucket||'bridge-photos';payload.storage_bucket=bucket;const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=`${payload.bridge_id}/photos/${Date.now()}_${safeName}`;msg('dmFormMsg','Uploading photo…');const up=await client.storage.from(bucket).upload(path,file,{upsert:false,contentType:file.type});if(up.error)return msg('dmFormMsg',up.error.message,'error');payload.file_path=path;payload.file_name=payload.file_name||file.name;payload.mime_type=file.type;payload.file_size=file.size;}}msg('dmFormMsg','Saving…');let savedEventId=null;
+ $('dmForm').addEventListener('submit',async e=>{e.preventDefault();if(!canEdit())return msg('dmFormMsg','Your role does not permit editing.','error');const c=configs[tab],fd=new FormData(e.currentTarget),payload={};for(const k of c.cols){let v=fd.get(k);if(v===null||v==='')payload[k]=null;else if(['is_primary'].includes(k))payload[k]=v==='true';else if(/quantity|cost|score|length|width|span|distance|year|order|latitude|longitude|clearance/.test(k))payload[k]=Number(v);else payload[k]=v;}if(!editingId&&c.pk==='id')delete payload.id;if(tab==='events'){const photoCount=$('dmEventPhotos')?.files?.length||0;if(photoCount>5)return msg('dmFormMsg','A maximum of 5 photos is allowed per registration or update.','error');if(String(payload.event_status||'').toLowerCase()==='resolved'&&!String(payload.resolution_description||'').trim())return msg('dmFormMsg','Please provide the resolution / solution description before marking this event as Resolved.','error');if(String(payload.event_status||'').toLowerCase()!=='resolved'){payload.resolution_description=null;payload.resolution_date=null;payload.resolution_remarks=null;}else if(!payload.resolution_date)payload.resolution_date=new Date().toISOString().slice(0,10);}if(tab==='photos'){const file=$('dmPhotoFile')?.files?.[0];if(file){if(!payload.bridge_id)return msg('dmFormMsg','Bridge ID is required before uploading a photo.','error');const bucket=payload.storage_bucket||'bridge-photos';payload.storage_bucket=bucket;const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=`${payload.bridge_id}/photos/${Date.now()}_${safeName}`;msg('dmFormMsg','Uploading photo…');const up=await client.storage.from(bucket).upload(path,file,{upsert:false,contentType:file.type});if(up.error)return msg('dmFormMsg',up.error.message,'error');payload.file_path=path;payload.file_name=payload.file_name||file.name;payload.mime_type=file.type;payload.file_size=file.size;}}msg('dmFormMsg','Saving…');let savedEventId=null;
  if(tab==='events'){
    let saveResult;
    if(editingId)saveResult=await client.from(c.table).update(payload).eq(c.pk,editingId).select('id,event_id').single();
@@ -2934,7 +2960,7 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
 
 
 <script>
-/* EXMID Revision 5: personal profile and update notifications. */
+/* EXMID Revision 7: profile, event resolution, guest access and audit log improvements. */
 (()=> {
  const client=window.exmidSupabase;if(!client)return;
  const $=id=>document.getElementById(id);
@@ -2946,7 +2972,7 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
  profileForm?.addEventListener('submit',async e=>{
    e.preventDefault();const btn=$('profileSave'),name=$('profileDisplayName').value.trim(),pw=$('profileNewPassword').value,confirmPw=$('profileConfirmPassword').value;
    if(!name){$('profileMessage').textContent='Please enter your display name.';return;}
-   if(pw&&pw.length>8){$('profileMessage').textContent='Password must not exceed 8 characters.';return;}
+   if(pw&&pw.length<8){$('profileMessage').textContent='Password must contain at least 8 characters.';return;}
    if(pw!==confirmPw){$('profileMessage').textContent='The password confirmation does not match.';return;}
    btn.disabled=true;$('profileMessage').textContent='Saving profile…';
    try{
