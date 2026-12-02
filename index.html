@@ -6,7 +6,8 @@
 <title>Mega Bridge Inventory Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="icon" type="image/png" href="./exmid-bridge-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy-950:#0B1E42;
@@ -398,6 +399,12 @@
 
   /* Table */
   .table-card{margin-top:16px;}
+  .bridge-event-alert{display:inline-flex;align-items:center;gap:4px;margin-left:7px;padding:3px 7px;border:1px solid #f2b7a8;border-radius:999px;background:#fff1ed;color:#a83220;font-size:10px;font-weight:800;line-height:1.2;white-space:nowrap;vertical-align:middle;}
+  .bridge-event-alert .alert-symbol{font-size:12px;line-height:1;}
+  .bridge-event-alert[hidden]{display:none!important;}
+  .bridge-event-alert .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .bridge-event-legend{display:inline-flex;align-items:center;gap:5px;margin-left:8px;color:#a83220;font-size:10.5px;font-weight:700;white-space:nowrap;}
+  .bridge-event-legend .legend-symbol{font-size:13px;}
   .table-scroll{overflow-x:auto;}
   table{
     width:100%;
@@ -497,10 +504,17 @@
   @media(max-width:700px){.detail-head{padding:14px}.detail-tabs{padding:0 8px}.detail-body{padding:14px}}
 
   .detail-grid{
-    display:grid; grid-template-columns:1fr 1fr; gap:0 18px;
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start;
   }
-  .overview-section + .overview-section{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);}
-  .overview-section-title{margin:0 0 7px;font-size:12px;font-weight:800;color:var(--navy-900);text-transform:uppercase;letter-spacing:.055em;}
+  .overview-section{background:#f0f4f9;border:1px solid #d9e2ee;border-radius:13px;padding:17px;margin-bottom:20px;}
+  .overview-section + .overview-section{margin-top:20px;}
+  .overview-section-title{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:0 0 11px;border-bottom:2px solid #d5dfeb;font-size:14px;font-weight:850;color:var(--navy-900);text-transform:uppercase;letter-spacing:.055em;}
+  .overview-section-title:before{content:"";display:block;width:5px;height:22px;border-radius:5px;background:#0f766e;}
+  .overview-group{min-width:0;background:#fff;border:1px solid #dce5ef;border-radius:10px;padding:13px 14px;box-shadow:0 2px 6px rgba(15,35,65,.035);}
+  .overview-subsection-title{margin:0 0 7px;padding:0 0 8px;border-bottom:1px solid #e5ebf2;font-size:11px;font-weight:850;color:#24516b;text-transform:uppercase;letter-spacing:.055em;}
+  .overview-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;}
+  .overview-group-grid .detail-item{min-width:0;}
+  .overview-group-grid .detail-item .v{overflow-wrap:anywhere;white-space:normal;}
   .inspection-record-table{min-width:0;width:100%;table-layout:fixed;}
   .inspection-record-table th,.inspection-record-table td{white-space:normal;overflow-wrap:anywhere;vertical-align:top;}
   .inspection-record-table th:nth-child(1){width:42px;}
@@ -512,6 +526,7 @@
   .inspection-record-table .record-detail{line-height:1.45;min-width:0;}
   @media(max-width:700px){
     .detail-grid{grid-template-columns:1fr;}
+    .overview-group-grid{grid-template-columns:1fr;}
     .inspection-record-table{font-size:10px;}
     .inspection-record-table th,.inspection-record-table td{padding:6px 5px;}
   }
@@ -519,6 +534,7 @@
     padding:9px 0; border-bottom:1px solid var(--line);
   }
   .detail-item.full{grid-column:1 / -1;}
+
   .detail-item .k{font-size:10.5px;color:var(--ink-soft);font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px;}
   .detail-item .v{font-size:13.5px;color:var(--ink);font-weight:600;}
 
@@ -935,6 +951,57 @@
 .dm-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}.dm-head h1{margin:0;color:var(--navy-950);font-size:25px}.dm-sub{color:var(--ink-soft);font-size:12px;margin-top:5px}
 .dm-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.dm-tab{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:7px;cursor:pointer;font:600 12px Inter,sans-serif;color:var(--navy-900)}.dm-tab.active{background:var(--navy-900);color:#fff}
 .dm-grid{display:grid;grid-template-columns:minmax(280px,390px) minmax(0,1fr);gap:16px;align-items:start}.dm-panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px;box-shadow:0 2px 8px #10285a0a;min-width:0}.dm-panel h2{font-size:15px;margin:0 0 7px;color:var(--navy-950)}.dm-field{margin:11px 0}.dm-field label{display:block;font-size:10px;font-weight:700;color:var(--ink-soft);margin-bottom:5px;text-transform:uppercase}.dm-field input,.dm-field select,.dm-field textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font:12px Inter,sans-serif}.dm-field textarea{min-height:72px;resize:vertical}.dm-actions{display:flex;gap:7px;flex-wrap:wrap}.dm-btn{border:0;border-radius:6px;padding:9px 12px;font:600 11px Inter,sans-serif;cursor:pointer;background:#e9eef8;color:var(--navy-900)}.dm-btn.primary{background:var(--navy-900);color:#fff}.dm-btn.danger{background:#fff0f0;color:#a52828}.dm-table-wrap{overflow:auto}.dm-table{width:100%;border-collapse:collapse;font-size:11px;min-width:560px}.dm-table th,.dm-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.dm-table th{background:#f5f7fb;color:var(--ink-soft);font-size:9px;text-transform:uppercase;letter-spacing:.04em}.dm-msg{font-size:11px;min-height:17px;margin-top:8px}.dm-msg.error{color:#b42318}.dm-msg.ok{color:#18794e}.dm-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.dm-toolbar input{padding:8px;border:1px solid var(--line);border-radius:6px;font:12px Inter,sans-serif;min-width:180px}.dm-note{font-size:11px;line-height:1.55;color:var(--ink-soft);background:#f5f7fb;padding:10px;border-radius:6px;margin-top:12px}
+
+/* Bridge Details category-based editor */
+.details-bridge-selector{background:#f4f7fb;border:1px solid #dbe4ef;border-radius:9px;padding:10px 12px;margin:8px 0 13px;}
+.details-bridge-selector .dm-field{margin:0;}
+.details-bridge-selector p{font-size:10.5px;line-height:1.45;color:var(--ink-soft);margin:7px 0 0;}
+.details-form-tabs{display:flex;gap:6px;overflow-x:auto;padding:3px 1px 10px;margin:0 0 10px;border-bottom:1px solid #dce5ef;scrollbar-width:thin;}
+.details-form-tab{flex:0 0 auto;border:1px solid #d5dfeb;background:#f5f7fb;color:#34465e;border-radius:7px;padding:8px 10px;font:650 10.5px Inter,sans-serif;cursor:pointer;white-space:nowrap;}
+.details-form-tab:hover{background:#e9f1f5;border-color:#a9c3d0;}
+.details-form-tab.active{background:#0f5667;color:#fff;border-color:#0f5667;box-shadow:0 2px 5px rgba(15,86,103,.16);}
+.details-form-panel{display:none;background:#fff;border:1px solid #dce5ef;border-radius:10px;padding:13px 14px;margin-bottom:10px;}
+.details-form-panel.active{display:block;}
+.details-form-panel h3{font-size:12px;color:#194b64;margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid #e5ebf2;text-transform:uppercase;letter-spacing:.04em;}
+.details-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px;}
+.details-form-fields .dm-field{min-width:0;}
+.details-form-fields .dm-field:has(textarea){grid-column:1/-1;}
+@media(max-width:600px){.details-form-fields{grid-template-columns:1fr;}.details-form-fields .dm-field:has(textarea){grid-column:auto;}}
+/* Rev11: dedicated Bridge Details workspace — bridge list left, full editor right */
+#dataManagementPage.details-workspace .dm-grid{grid-template-columns:minmax(245px,310px) minmax(0,1fr);gap:14px;align-items:stretch}
+#dataManagementPage.details-workspace .dm-grid>.dm-panel:first-child{grid-column:2;grid-row:1;min-width:0;padding:18px 20px}
+#dataManagementPage.details-workspace .dm-grid>.dm-panel:last-child{grid-column:1;grid-row:1;min-width:0;padding:14px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+#dataManagementPage.details-workspace #dmFormTitle{font-size:17px;margin-bottom:5px}
+#dataManagementPage.details-workspace #dmForm>.dm-actions{position:sticky;bottom:-18px;background:#fff;padding:12px 0 4px;margin-top:12px;border-top:1px solid #e5ebf2;z-index:3}
+#dataManagementPage.details-workspace #dmListTitle{display:none}.details-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.details-list-head h2{margin:0;font-size:14px;color:var(--navy-950)}
+.details-add-btn{border:0;border-radius:7px;background:#153b70;color:#fff;padding:8px 10px;font:700 11px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.details-bridge-list{display:flex;flex-direction:column;gap:5px;max-height:calc(100vh - 265px);overflow:auto;padding-right:2px}
+.details-bridge-item{width:100%;text-align:left;border:1px solid #e1e8f1;background:#fff;border-radius:8px;padding:10px 11px;cursor:pointer;color:#263b55;display:flex;flex-direction:column;gap:3px;min-width:0}
+.details-bridge-item:hover{background:#f4f8fc;border-color:#b7c9dd}
+.details-bridge-item.active{background:#eaf2fb;border-color:#4776a9;box-shadow:inset 3px 0 #24588b}
+.details-bridge-item strong{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.details-bridge-item span{font-size:10px;color:#68788d;line-height:1.35;overflow-wrap:anywhere}
+.details-bridge-actions{display:flex;justify-content:flex-end;margin-top:3px}.details-bridge-actions button{border:1px solid #f0caca;background:#fff7f7;color:#a52828;border-radius:5px;padding:3px 7px;font:600 9px Inter,sans-serif;cursor:pointer}.details-bridge-actions button:disabled{opacity:.4;cursor:not-allowed}.details-bridge-empty{font-size:11px;color:var(--ink-soft);padding:16px 8px;text-align:center}
+.details-bridge-search{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line);border-radius:7px;font:12px Inter,sans-serif;margin:0 0 9px}
+.details-editor-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #e5ebf2}
+.details-editor-top .dm-sub{margin:0}
+.details-editor-placeholder{border:1px dashed #cbd7e5;background:#f8fafc;border-radius:10px;padding:34px 18px;text-align:center;color:#65758b;font-size:12px;line-height:1.6}
+.details-editor-placeholder strong{display:block;color:#28445f;font-size:14px;margin-bottom:5px}
+.details-category-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:14px;align-items:start}
+.details-form-tabs{display:flex;flex-direction:column;gap:5px;overflow:visible;padding:0;margin:0;border:0;min-width:0}
+.details-form-tab{width:100%;text-align:left;white-space:normal;display:flex;align-items:center;gap:8px;border-radius:7px;padding:9px 10px;font-size:11px;line-height:1.3}
+.details-form-tab:before{content:'›';font-size:16px;line-height:10px;color:#8292a6}
+.details-form-tab.active:before{color:#fff}
+.details-form-panels{min-width:0}
+.details-form-panel{margin:0;padding:15px 16px;min-height:230px}
+.details-form-panel h3{font-size:12px}
+.details-bridge-selector{margin:0 0 12px;padding:10px 12px}
+.details-bridge-selector p{margin-bottom:0}
+.details-editor-empty{display:none}
+@media(max-width:900px){#dataManagementPage.details-workspace .dm-grid{grid-template-columns:minmax(220px,270px) minmax(0,1fr);gap:10px}#dataManagementPage.details-workspace .dm-grid>.dm-panel:first-child{padding:14px}}
+@media(max-width:680px){#dataManagementPage.details-workspace .dm-grid{display:flex;flex-direction:column;gap:12px}#dataManagementPage.details-workspace .dm-grid>.dm-panel:last-child{order:0;position:static;max-height:none;width:auto}#dataManagementPage.details-workspace .dm-grid>.dm-panel:first-child{order:1;width:auto;padding:14px}#dataManagementPage.details-workspace #dmForm>.dm-actions{position:static;padding-top:10px}.details-bridge-list{max-height:230px}.details-category-layout{display:block}.details-form-tabs{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;padding:2px 1px 10px;margin:0 0 10px;border-bottom:1px solid #dce5ef;scroll-snap-type:x proximity}.details-form-tab{width:auto;flex:0 0 auto;white-space:nowrap;max-width:220px;scroll-snap-align:start}.details-form-tab:before{content:'';display:none}.details-form-panel{padding:12px}.details-form-fields{grid-template-columns:1fr}.details-form-fields .dm-field:has(textarea){grid-column:auto}}
+
 .dm-head{padding:16px 18px;background:#f4f7fc;border:1px solid #dbe4f2;border-radius:12px}.dm-head h1{font-size:27px}.dm-head .dm-btn{font-size:14px;font-weight:750;padding:12px 17px;border:1px solid #b8c7dc;box-shadow:0 2px 5px #10285a14}.dm-head .dm-btn.primary{background:#153b70;color:#fff}.dm-table th[data-sort]{cursor:pointer;user-select:none;white-space:nowrap}.dm-table th[data-sort]:hover{background:#e7edf7;color:var(--navy-950)}.dm-table th .sort-mark{font-size:10px;margin-left:5px}.dm-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 2px 2px;font-size:12px;color:var(--ink-soft)}.dm-pagination select{padding:6px 9px;border:1px solid var(--line);border-radius:6px}.dm-pagination button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 11px;cursor:pointer;font-weight:700}.dm-pagination button:disabled{opacity:.4;cursor:not-allowed}
 
 .event-kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 22px}
@@ -1057,6 +1124,179 @@ body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!imp
 
 @media(max-width:700px){.header-actions{justify-content:flex-start}.header-right{align-items:flex-start}.record-meta-grid,.profile-form-grid{grid-template-columns:1fr}.profile-field.full{grid-column:auto}}
 
+
+/* ===== Design refresh: one consistent visual system (overrides earlier rules) ===== */
+:root{--accent:#2F6FDE;--muted:#667085;--surface:#F4F6FA;--shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04);--ring:#6FA0FF}
+body{background:var(--surface);font-family:'Inter','Noto Sans Khmer',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5}
+h1,h2,h3,.num,.brand,.dept{font-family:inherit;font-stretch:normal}
+.kpi-num,td,.crossing-item,.profile-list .val,.condition-dist-count{font-variant-numeric:tabular-nums}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.pin:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.bridge-search-box:focus-within{box-shadow:0 0 0 2px var(--ring)}
+
+/* Header: brand + account on one row, filters as a toolbar band beneath */
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:18px 24px;padding:20px 32px 22px;background:linear-gradient(135deg,var(--navy-950),var(--navy-900))}
+.header-left,.header-right{margin:0;min-width:0}
+.dashboard-brand{gap:16px}
+.dashboard-brand img{width:56px;height:56px}
+.dashboard-brand h2{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.header-left .dept{font-size:12px;letter-spacing:.02em;font-weight:500;color:#A9BBE0;margin:6px 0 0;line-height:1.4}
+.header-left .dept+.dept{margin-top:1px}
+.header-left .datestamp{font-family:inherit;font-size:12px;color:#8FA3CE;margin:8px 0 0}
+.header-right{align-items:flex-end;gap:10px}
+.office-tag{font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.04em;min-width:0;padding:5px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.08)}
+.header-right-sub{flex-direction:column;align-items:flex-end;gap:10px;font-size:12px}
+.header-right-sub #welcomeUser{font-weight:500;color:#C7D3EE}
+.header-actions{gap:8px}
+.header-action,#dataManagementNav,#userManagementNav{margin:0;padding:8px 13px;font:600 12px 'Inter',sans-serif;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:8px;transition:background .15s,border-color .15s}
+.header-action:hover,#dataManagementNav:hover,#userManagementNav:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45)}
+#signOutBtn.header-action{background:transparent;border-color:rgba(255,255,255,.28)}
+#signOutBtn.header-action:hover{background:rgba(224,85,74,.25);border-color:#F08A82}
+.header-action.active{background:#fff!important;border-color:#fff!important;color:var(--navy-900)!important;box-shadow:none}
+.header-center.filters{grid-column:1 / -1;flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 14px;padding:14px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px}
+.filter-field{gap:5px}
+.filter-field label{font-size:12px;font-weight:500;letter-spacing:0;color:#B4C3E4}
+.filter-field select,.bridge-search-box{height:38px;padding:0 10px;border-radius:8px;background:#fff;font-family:inherit;font-size:13px;font-weight:500;color:var(--ink)}
+#fLocation,#fType,#fPeriod,#fCrossing,.bridge-search-wrap{width:100%;min-width:0}
+.bridge-search-box input{font-family:inherit;font-weight:500;color:var(--ink)}
+.bridge-search-results{width:min(360px,calc(100vw - 28px));border-radius:10px;box-shadow:0 12px 32px rgba(16,24,40,.22)}
+
+/* Layout and cards */
+.wrap{padding:24px 32px 40px}
+.card,.admin-panel,.dm-panel,.profile-panel,.event-kpi-card{border-radius:12px;box-shadow:var(--shadow)}
+.card{padding:18px 20px 20px}
+.card h3{font-size:15px;font-weight:650;color:var(--navy-900);letter-spacing:0;margin-bottom:14px}
+.ttl-icon{color:#6B7A99}
+.main-grid,.left-col,.charts-row,.analysis-row{gap:16px}
+
+/* KPI row: neutral cards, colour only in the icon chip */
+.kpi-row{gap:16px;margin-bottom:16px}
+.kpi-row .kpi-card:nth-child(n){background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:16px 18px}
+.kpi-label-row{gap:10px;margin-bottom:12px}
+.kpi-icon{width:34px;height:34px;border-radius:9px;background:color-mix(in srgb,currentColor 12%,#fff);opacity:1}
+.kpi-icon svg{width:19px;height:19px}
+.kpi-label{font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.3}
+.kpi-num{font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.kpi-unit{font-size:12px;font-weight:500;opacity:1;color:var(--muted);margin-top:6px}
+.event-kpi-grid{gap:16px;margin-bottom:16px}
+.event-kpi-label{font-size:12.5px;font-weight:650;letter-spacing:0}
+.event-kpi-card:hover{transform:none}
+.event-kpi-card.concern:hover{border-color:#E7B4AE}
+
+/* Charts and lists */
+.crossing-bar-track{height:12px;border-radius:6px}
+.crossing-bar-fill{border-radius:6px;background:var(--accent)}
+.profile-list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.map-svg-wrap{border-radius:10px;border:1px solid var(--line)}
+.map-note{color:var(--muted);text-align:left}
+
+/* Data table: light header, calmer rows */
+table{font-size:13px}
+thead th{background:#F1F4F9;color:#475467;font-size:12px;font-weight:600;letter-spacing:0;padding:11px 12px;border-bottom:1px solid #DDE3EE}
+thead th:hover{background:#E7EDF8}
+tbody td{padding:11px 12px}
+tbody tr:nth-child(even){background:#FAFBFD}
+tbody tr:hover{background:#EEF3FC}
+.hint{font-size:12.5px;color:var(--muted);margin:-8px 0 14px}
+
+/* Bridge detail workspace: match the main header instead of teal and amber */
+.overlay.workspace-detail .detail-head{background:linear-gradient(135deg,var(--navy-950),var(--navy-900));border-bottom:1px solid rgba(255,255,255,.14)}
+.detail-head h2{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.detail-back-dashboard{font-weight:600;border-radius:8px}
+.overlay.workspace-detail .dtab{font-weight:600;border-radius:8px 8px 4px 4px}
+.overlay.workspace-detail .dtab:hover{color:var(--navy-900);background:#E8EEF8;border-color:#C9D5EA}
+.overlay.workspace-detail .dtab.active{color:var(--navy-900);background:#EAF0FB;border-color:#C5D3EE;border-bottom:3px solid var(--accent)}
+.overview-section-title{font-size:13px;letter-spacing:0;text-transform:none;font-weight:650}
+.detail-item .k{font-size:11.5px;letter-spacing:0;text-transform:none;font-weight:500}
+
+/* Admin, data management and profile pages */
+.dm-head{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.dm-tab{font-family:inherit;font-weight:600;border-radius:8px}
+.dm-tab.active{background:var(--navy-900);border-color:var(--navy-900)}
+.admin-stat-label,.admin-form-field label,.profile-field label{letter-spacing:0;text-transform:none;font-weight:600;font-size:12px}
+.admin-table th{letter-spacing:0;font-size:11.5px}
+
+/* Footer */
+.dashboard-footer{background:#fff;color:var(--muted);border-top:1px solid var(--line);padding:24px 20px;font-size:12px;line-height:1.7}
+.dashboard-footer p{max-width:880px;margin:6px auto}
+.dashboard-footer strong{color:var(--ink);font-weight:600}
+
+/* Sign-in */
+#lockScreen{background:linear-gradient(160deg,var(--navy-950),var(--navy-900))}
+.lock-card{max-width:400px;padding:36px 32px 32px;border-radius:16px;text-align:left;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.lock-card .lock-icon{display:none}
+.department-logo-login{margin-bottom:20px}
+.department-logo-login img{width:88px;height:88px}
+.lock-card h2{font-size:21px;font-weight:700;text-align:center;letter-spacing:-.01em}
+.lock-card p{text-align:center;font-size:13.5px;margin-bottom:22px}
+.lock-card input{text-align:left;padding:12px 14px;margin-bottom:12px;font-size:14px;border-radius:9px}
+.lock-card input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,111,222,.18)}
+.lock-card button{padding:12px;border-radius:9px;font-size:14px;font-weight:600;background:var(--accent)}
+.lock-card button:hover{background:#2459B8}
+.lock-error{font-size:13px;min-height:18px;height:auto;margin:2px 0 12px}
+
+/* Responsive */
+@media(max-width:900px){
+ .topbar{grid-template-columns:minmax(0,1fr);padding:18px 18px 20px}
+ .header-right,.header-right-sub{align-items:flex-start}
+ .header-actions{justify-content:flex-start}
+ .header-center.filters{padding:12px}
+ .wrap{padding:16px 18px 28px}
+}
+@media(max-width:620px){
+ .dashboard-brand img{width:44px;height:44px}
+ .dashboard-brand h2{font-size:17px}
+ .wrap{padding:12px 10px 24px}
+ .kpi-row,.event-kpi-grid,.main-grid,.left-col,.charts-row,.analysis-row{gap:10px}
+ .kpi-row .kpi-card:nth-child(n){padding:12px}
+ .kpi-icon{width:28px;height:28px}
+ .kpi-num{font-size:24px}
+ .card{padding:14px 14px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Newer-build components aligned to the same system ===== */
+.overview-section{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
+.overview-section-title{font-size:15px;font-weight:650;letter-spacing:0;text-transform:none;border-bottom:1px solid var(--line)}
+.overview-section-title:before{background:var(--accent);width:4px;height:18px}
+.overview-group{background:#F8F9FC;border-color:var(--line);box-shadow:none}
+.overview-subsection-title{font-size:12.5px;font-weight:650;letter-spacing:0;text-transform:none;color:var(--navy-900)}
+.details-form-tab{font:600 12px Inter,sans-serif;border-radius:8px}
+.details-form-tab.active{background:var(--navy-900);border-color:var(--navy-900);box-shadow:none}
+.bridge-event-legend{font-size:12px}
+
+/* ===== Convenience ===== */
+.filter-actions{align-self:end}
+.filter-reset{width:100%;height:38px;padding:0 14px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:transparent;color:#fff;font:600 13px 'Inter',sans-serif;cursor:pointer}
+.filter-reset:hover{background:rgba(255,255,255,.14)}
+.table-scroll{max-height:70vh;overflow:auto}
+tbody tr[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;background:#EEF3FC}
+
+/* ===== Accessibility ===== */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;padding:10px 16px;border-radius:8px;background:#fff;color:var(--navy-900);font-weight:600;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.skip-link:focus{top:12px}
+.bs-clear{width:26px;height:26px;font-size:16px}
+.map-controls button{width:40px;height:40px}
+.event-detail-field .label,.record-meta label,.record-data-table th,.admin-table th{font-size:11.5px}
+.active-event-severity,.active-event-type,.admin-status,.admin-action-btn,.event-summary-table th{font-size:11.5px}
+.notification-item,.event-detail-field .value,.record-meta span,.record-data-table,.event-summary-table,.admin-table,.admin-help,.admin-note,.dm-sub{font-size:12.5px}
+.condition-dist-label,.condition-dist-count,.active-event-bridge,.event-view-all,.event-kpi-card small,.event-kpi-empty{font-size:12px}
+.crossing-item{font-size:13px}
+.event-view-all{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.full-map-link{color:var(--accent);text-underline-offset:3px}
+@media(pointer:coarse){button,select,.dm-btn,.dm-tab,.dtab,.details-form-tab,.header-action{min-height:44px}}
+@media(forced-colors:active){.kpi-icon,.condition-dist-bar,.crossing-bar-fill{forced-color-adjust:none}}
+
+/* ===== Bridge detail workspace: teal header, distinct from the navy main header ===== */
+.overlay.workspace-detail .detail-head{background:linear-gradient(120deg,#155E75 0%,#0F766E 55%,#164E63 100%);border-bottom:3px solid #F0B64C}
+.overlay.workspace-detail .detail-head .sub{color:#D8F1F0}
+.overlay.workspace-detail .dtab:hover{color:#0F4C5C;background:#E2EDF1;border-color:#B8CBD2}
+.overlay.workspace-detail .dtab.active{color:#0F4C5C;background:#E6F3F3;border-color:#9FC7C6;border-bottom:3px solid #0F766E}
+.overlay.workspace-detail .overview-section-title:before{background:#0F766E}
+.overlay.workspace-detail .overview-subsection-title{color:#0F4C5C}
+
+/* ===== Active-event alert (warning symbol) in the inventory table ===== */
+.bridge-event-alert{font-size:12px;padding:2px 8px;gap:4px;border-color:#E8A592;background:#FFF1ED;color:#A83220}
+.bridge-event-alert .alert-symbol{font-size:14px}
 </style>
 </head>
 
@@ -1169,8 +1409,9 @@ body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!imp
 
 
 <div id="dashboardRoot">
+<a class="skip-link" href="#mainContent">Skip to dashboard content</a>
 
-<div class="topbar">
+<div class="topbar" role="banner">
   <div class="header-left">
     <div class="dashboard-brand">
     <img
@@ -1180,25 +1421,25 @@ body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!imp
         title="Click to refresh page"
     >
 
-    <h2>Mega Bridge Inventory Dashboard (V.02)</h2>
+    <h2>Mega Bridge Inventory Dashboard (V.01)</h2>
     </div>
 
-    <p class="dept">MINISTRY OF PUBLIC WORKS AND TRANSPORT</p>
-    <p class="dept">EXPRESSWAY, MEGA BRIDGE, AND INVESTMENT DEPARTMENT</p>
+    <p class="dept">Ministry of Public Works and Transport</p>
+    <p class="dept">Expressway, Mega Bridge, and Investment Department</p>
     <p class="datestamp" id="dateStamp">Date as of —</p>
   </div>
 
   <div class="header-center filters">
     <div class="filter-field">
-      <label for="fLocation">LOCATION</label>
+      <label for="fLocation">Location</label>
       <select id="fLocation"><option value="All">All</option></select>
     </div>
     <div class="filter-field">
-      <label for="fType">TYPE</label>
+      <label for="fType">Type</label>
       <select id="fType"><option value="All">All</option></select>
     </div>
     <div class="filter-field">
-      <label for="fPeriod">OPENING PERIOD</label>
+      <label for="fPeriod">Opening period</label>
       <select id="fPeriod">
         <option value="All">All</option>
         <option value="Before 2000">Before 2000</option>
@@ -1208,20 +1449,21 @@ body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!imp
       </select>
     </div>
     <div class="filter-field">
-      <label for="fCrossing">CROSSING</label>
+      <label for="fCrossing">Crossing</label>
       <select id="fCrossing"><option value="All">All</option></select>
     </div>
     <div class="filter-field">
-      <label for="bridgeSearchInput">SEARCH BRIDGE</label>
+      <label for="bridgeSearchInput">Search bridge</label>
       <div class="bridge-search-wrap" id="bridgeSearchWrap">
         <div class="bridge-search-box">
-          <span class="bs-icon">🔍</span>
-          <input type="text" id="bridgeSearchInput" placeholder="Search Bridge..." autocomplete="off">
+          <span class="bs-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="bridgeSearchInput" placeholder="Search by name or ID" autocomplete="off">
           <button type="button" id="bridgeSearchClear" class="bs-clear" aria-label="Clear search" style="display:none;">×</button>
         </div>
         <div class="bridge-search-results" id="bridgeSearchResults"></div>
       </div>
     </div>
+    <div class="filter-field filter-actions"><button type="button" id="resetFilters" class="filter-reset">Reset filters</button></div>
   </div>
 
   <div class="header-right">
@@ -1351,13 +1593,13 @@ body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!imp
 </section>
 <div class="record-detail-modal" id="recordDetailModal" aria-hidden="true"><div class="record-detail-dialog" role="dialog" aria-modal="true"><div class="record-detail-head"><h3 id="recordDetailTitle">Record details</h3><button type="button" id="recordDetailClose">Close ✕</button></div><div class="record-detail-content" id="recordDetailContent"></div></div></div>
 
-<div class="wrap">
+<div class="wrap" id="mainContent" role="main" tabindex="-1">
 
   <div class="kpi-row">
     <div class="kpi-card">
       <div class="kpi-label-row">
         <span class="kpi-icon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h18M4.5 16V9.5a2 2 0 012-2h1M17.5 16V9.5a2 2 0 00-2-2h-1M7.5 7.5v-2M14.5 7.5v-2M7.5 16v2.5M14.5 16v2.5"/></svg></span>
-        <div class="kpi-label">TOTAL BRIDGES</div>
+        <div class="kpi-label">Total bridges</div>
       </div>
       <div class="kpi-num" id="kpiTotal">0</div>
       <div class="kpi-unit">Bridges</div>
@@ -1365,7 +1607,7 @@ body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!imp
     <div class="kpi-card">
       <div class="kpi-label-row">
         <span class="kpi-icon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19L10 3M13.5 3L17 19"/><path d="M11 3.5v2.5M11 9v2.5M11 14.5V17" stroke-dasharray="2 2.4"/></svg></span>
-        <div class="kpi-label">TOTAL BRIDGE LENGTH</div>
+        <div class="kpi-label">Total bridge length</div>
       </div>
       <div class="kpi-num" id="kpiTotalLength">0</div>
       <div class="kpi-unit">km</div>
@@ -1373,7 +1615,7 @@ body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!imp
     <div class="kpi-card">
       <div class="kpi-label-row">
         <span class="kpi-icon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8.5" width="17" height="5" rx="1"/><path d="M6.5 8.5v2.3M10 8.5v2.3M13.5 8.5v2.3M17 8.5v2.3"/></svg></span>
-        <div class="kpi-label">AVERAGE BRIDGE LENGTH</div>
+        <div class="kpi-label">Average bridge length</div>
       </div>
       <div class="kpi-num" id="kpiAvgLength">0</div>
       <div class="kpi-unit">m</div>
@@ -1381,7 +1623,7 @@ body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!imp
     <div class="kpi-card">
       <div class="kpi-label-row">
         <span class="kpi-icon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5l8.5 4.7L11 12l-8.5-4.8L11 2.5z"/><path d="M2.5 11.2L11 16l8.5-4.8"/><path d="M2.5 14.8L11 19.5l8.5-4.7"/></svg></span>
-        <div class="kpi-label">TOTAL SPANS</div>
+        <div class="kpi-label">Total spans</div>
       </div>
       <div class="kpi-num" id="kpiSpans">0</div>
       <div class="kpi-unit">Spans</div>
@@ -1389,7 +1631,7 @@ body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!imp
     <div class="kpi-card">
       <div class="kpi-label-row">
         <span class="kpi-icon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h8v4a4 4 0 01-8 0v-4z"/><path d="M7 4.5H5a2 2 0 002 4.2M15 4.5h2a2 2 0 01-2 4.2"/><path d="M11 11.5v3.3M8 18.5h6M9.3 15h3.4l.6 2.3a1 1 0 01-1 1.2H9.7a1 1 0 01-1-1.2l.6-2.3z"/></svg></span>
-        <div class="kpi-label">LONGEST BRIDGE</div>
+        <div class="kpi-label">Longest bridge</div>
       </div>
       <div class="kpi-num" id="kpiLongest" style="font-size:22px;">—</div>
       <div class="kpi-unit" id="kpiLongestVal">m</div>
@@ -1397,7 +1639,7 @@ body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!imp
     <div class="kpi-card">
       <div class="kpi-label-row">
         <span class="kpi-icon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="16" height="14.5" rx="2"/><path d="M14.5 2.5v4M7.5 2.5v4M3 9.5h16"/></svg></span>
-        <div class="kpi-label">AVERAGE BRIDGE AGE</div>
+        <div class="kpi-label">Average bridge age</div>
       </div>
       <div class="kpi-num" id="kpiAge">0</div>
       <div class="kpi-unit">Years</div>
@@ -1407,12 +1649,12 @@ body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!imp
 
   <section class="event-kpi-grid" aria-label="Bridge condition and event summary">
     <div class="event-kpi-card condition-distribution-card" id="conditionDistributionCard">
-      <div class="event-kpi-topline"><span class="event-kpi-label">CONDITION STATE DISTRIBUTION</span><strong id="conditionLatestYear">Latest inspection year: —</strong></div>
+      <div class="event-kpi-topline"><span class="event-kpi-label">Condition state distribution</span><strong id="conditionLatestYear">Latest inspection year: —</strong></div>
       <div id="conditionDistribution"><div class="event-kpi-empty">Loading latest inspection results…</div></div>
       <small>Based on the latest inspection record for each bridge in the most recent inspection year</small>
     </div>
     <div class="event-kpi-card concern" id="concernBridgeCard">
-      <div class="event-kpi-topline"><span class="event-kpi-label">BRIDGES WITH ACTIVE EVENTS</span><strong id="concernBridgeCount">—</strong></div>
+      <div class="event-kpi-topline"><span class="event-kpi-label">Bridges with active events</span><strong id="concernBridgeCount">—</strong></div>
       <small id="activeEventSummaryNote">Unresolved significant events requiring attention</small>
       <div id="activeEventPreview" class="active-event-preview"><div class="event-kpi-empty">Loading active events…</div></div>
       <button type="button" class="event-view-all" id="viewAllActiveEvents">View all active events <span>→</span></button>
@@ -1496,7 +1738,7 @@ body[data-exmid-role="guest"] .condition-dist-row:hover{text-decoration:none!imp
 
   <div class="card table-card">
     <h3><span class="ttl-icon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/><rect x="12.5" y="2.5" width="7" height="7" rx="1"/><rect x="2.5" y="12.5" width="7" height="7" rx="1"/><rect x="12.5" y="12.5" width="7" height="7" rx="1"/></svg></span>Mega Bridges Under EXMID's Jurisdiction</h3>
-    <p class="hint">Click any row for full bridge details (contractor, consultant, lanes, clearances)</p>
+    <p class="hint">Click any row for full bridge details<span class="bridge-event-legend"><span class="legend-symbol" aria-hidden="true">⚠</span> Active event</span></p>
     <div class="table-scroll">
       <table>
         <thead>
@@ -1899,8 +2141,8 @@ function render(){
   rows.forEach(b=>{
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>${b.id}</td>
-      <td>${b.name}</td>
+      <td>${escapeHtml(b.id)}<span class="bridge-event-alert" data-event-alert="${escapeHtml(b.id)}" hidden title="Active event recorded for this bridge"><span class="alert-symbol" aria-hidden="true">⚠</span><span data-event-count>1</span><span class="sr-only">active event(s)</span></span></td>
+      <td>${escapeHtml(b.name)}</td>
       <td>${b.location}</td>
       <td>${b.crossing}</td>
       <td>${b.type}</td>
@@ -2096,8 +2338,31 @@ overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeBridgeDet
 
 
 function field(k, v){
-  const value = (v === null || v === undefined || v === '') ? 'Not Available' : v;
+  const empty = v === null || v === undefined || (typeof v === 'string' && v.trim() === '');
+  const value = empty ? '-' : v;
   return `<div class="detail-item"><div class="k">${escapeHtml(k)}</div><div class="v">${escapeHtml(value)}</div></div>`;
+}
+function overviewGroup(title, items){
+  return `<section class="overview-group"><h5 class="overview-subsection-title">${escapeHtml(title)}</h5><div class="overview-group-grid">${items.join('')}</div></section>`;
+}
+function overviewValue(detail, key, unit=''){
+  const value = detail?.[key];
+  if(value === null || value === undefined || (typeof value === 'string' && value.trim() === '')) return '-';
+  if(key.endsWith('_date')) return formatDate(value) || '-';
+  if(key === 'construction_cost'){
+    const amount = Number(value);
+    const formatted = Number.isFinite(amount) ? amount.toLocaleString() : String(value);
+    return [formatted, detail.currency].filter(Boolean).join(' ');
+  }
+  if(['latitude','longitude'].includes(key)){
+    const number = Number(value);
+    return Number.isFinite(number) ? number.toFixed(6) : String(value);
+  }
+  const formatted = displayValue(value);
+  return unit ? `${formatted} ${unit}` : formatted;
+}
+function detailField(label, detail, key, unit=''){
+  return field(label, overviewValue(detail, key, unit));
 }
 function displayValue(value){
   if(value === null || value === undefined || value === '') return '';
@@ -2117,29 +2382,102 @@ async function openDetail(b){
   const requestId = ++activeDetailRequest;
   if(window.exmidSwitchWorkspace)window.exmidSwitchWorkspace('detail');
   document.getElementById('overlay').classList.add('workspace-detail','open');
-  document.getElementById('dName').textContent = b.name || b.id;
-  document.getElementById('dSub').textContent = `${b.id} · ${b.location || 'Location not available'} · Crossing: ${b.crossingDetail || b.crossing || 'Not available'}`;
 
-  // Overview is divided into general and technical information.
-  const general = [
-    field('Bridge ID', b.id), field('Bridge Name', b.name),
-    field('Location', b.location), field('Crossing', b.crossingDetail || b.crossing),
-    field('Connects', [b.connFrom,b.connTo].filter(Boolean).join(' → ')),
-    field('Managing Department', b.dept), field('Owner', b.owner),
-    field('Construction Start', b.constructionStart), field('Opening Year', b.year),
-    field('Bridge Age', `${ageOf(b)} years`),
-    field('Distance from Phnom Penh', b.distance == null ? null : `${b.distance} km`),
-    field('Contractor', b.contractor), field('Consultant', b.consultant)
-  ];
-  const technical = [
-    field('Bridge Type', b.typeDetail || b.type),
-    field('Total Length', b.length == null ? null : `${b.length} m`),
-    field('Total Width', b.width == null ? null : `${b.width} m`),
-    field('Carriageway Width', b.carriageway == null ? null : `${b.carriageway} m`),
-    field('Number of Lanes', b.lanes), field('Number of Spans', b.spans),
-    field('Main Span', b.mainSpan == null ? null : `${b.mainSpan} m`),
-    field('Navigation Clearance', b.navClearance)
-  ];
+  // The complete Overview is read from the consolidated bridge_details record.
+  const detail = b.details || {};
+  const bridgeId = detail.bridge_id || b.id;
+  const bridgeName = detail.bridge_name || b.name || bridgeId;
+  const locationText = detail.location || b.location || '-';
+  const crossingText = detail.crossing || b.crossingDetail || b.crossing || '-';
+  document.getElementById('dName').textContent = bridgeName;
+  document.getElementById('dSub').textContent = `${bridgeId} · ${locationText} · Crossing: ${crossingText}`;
+
+  // GENERAL INFORMATION — all fields are displayed; missing values show '-'.
+  const general = [];
+  general.push(overviewGroup('Bridge Identification', [
+    field('Bridge ID', bridgeId),
+    field('Bridge Name', detail.bridge_name)
+  ]));
+  general.push(overviewGroup('Geographical Information', [
+    field('Location', detail.location),
+    field('District', detail.district),
+    field('Commune', detail.commune),
+    detailField('Latitude', detail, 'latitude'),
+    detailField('Longitude', detail, 'longitude'),
+    field('Crossing', detail.crossing),
+    detailField('Distance from Phnom Penh', detail, 'distance', 'km'),
+    field('Remarks', detail.remarks)
+  ]));
+  general.push(overviewGroup('Connectivity', [
+    field('Connect From', detail.connect_from),
+    field('Connect To', detail.connect_to)
+  ]));
+  general.push(overviewGroup('Construction', [
+    detailField('Construction Start Date', detail, 'construction_start_date'),
+    detailField('Construction Completion Date', detail, 'construction_completion_date'),
+    detailField('Opening Year', detail, 'opening_year'),
+    detailField('Construction Cost', detail, 'construction_cost'),
+    field('Currency', detail.currency)
+  ]));
+  general.push(overviewGroup('Project Information', [
+    field('Project Name', detail.project_name),
+    field('Contract Number', detail.contract_number),
+    field('Funding Source', detail.funding_source),
+    field('Funding Scheme', detail.funding_scheme)
+  ]));
+  general.push(overviewGroup('Project Parties', [
+    field('Contractor', detail.contractor),
+    field('Consultant', detail.consultant),
+    field('Designer', detail.designer)
+  ]));
+  general.push(overviewGroup('Asset Management', [
+    field('Asset Owner', detail.asset_owner),
+    field('Operator', detail.operator),
+    field('Managing Agency', detail.managing_agency),
+    field('Managing Department', detail.managing_department),
+    field('Maintenance Responsibility', detail.maintenance_responsibility),
+    field('Management Model', detail.management_model)
+  ]));
+  general.push(overviewGroup('Operations and Concession', [
+    field('Operational Status', detail.operational_status),
+    detailField('Concession Start Date', detail, 'concession_start_date'),
+    detailField('Concession End Date', detail, 'concession_end_date'),
+    field('Warranty Period', detail.warranty_period)
+  ]));
+
+  // TECHNICAL INFORMATION — values are sourced from bridge_details only.
+  const technical = [];
+  technical.push(overviewGroup('Structural Systems', [
+    field('Bridge Type', detail.bridge_type),
+    field('Superstructure Type', detail.superstructure_type),
+    field('Substructure Type', detail.substructure_type),
+    field('Foundation Type', detail.foundation_type)
+  ]));
+  technical.push(overviewGroup('Deck and Surface', [
+    field('Deck Type', detail.deck_type),
+    field('Surface Type', detail.surface_type)
+  ]));
+  technical.push(overviewGroup('Dimensions and Clearances', [
+    detailField('Bridge Length', detail, 'bridge_length', 'm'),
+    detailField('Approach Road Length', detail, 'approach_road_length', 'm'),
+    detailField('Total Length', detail, 'total_length', 'm'),
+    detailField('Bridge Width', detail, 'bridge_width', 'm'),
+    detailField('Carriageway Width', detail, 'carriageway_width', 'm'),
+    detailField('Sidewalk Width', detail, 'sidewalk_width', 'm'),
+    detailField('Curb Width', detail, 'curb_width', 'm'),
+    detailField('Navigation Clearance', detail, 'navigation_clearance', 'm')
+  ]));
+  technical.push(overviewGroup('Design Criteria', [
+    field('Design Load', detail.design_load),
+    detailField('Design Speed', detail, 'design_speed', 'km/h')
+  ]));
+  technical.push(overviewGroup('Structural Components', [
+    detailField('Number of Spans', detail, 'number_of_spans'),
+    detailField('Main Span Length', detail, 'main_span_length', 'm'),
+    detailField('Number of Piers', detail, 'number_of_piers'),
+    detailField('Number of Abutments', detail, 'number_of_abutments')
+  ]));
+
   document.getElementById('dGeneralGrid').innerHTML = general.join('');
   document.getElementById('dTechnicalGrid').innerHTML = technical.join('');
 
@@ -2489,6 +2827,19 @@ let dashboardEventRows=[];
 let latestYearInspectionRows=[];
 let latestYearValue=null;
 function eventIsActive(e){return String(e.event_status||'Open').toLowerCase()!=='resolved';}
+function refreshInventoryEventIndicators(){
+ const counts=new Map();
+ dashboardEventRows.filter(eventIsActive).forEach(e=>{
+  const id=String(e.bridge_id||'').trim();if(id)counts.set(id,(counts.get(id)||0)+1);
+ });
+ document.querySelectorAll('[data-event-alert]').forEach(badge=>{
+  const id=String(badge.dataset.eventAlert||''),count=counts.get(id)||0;
+  badge.hidden=count===0;
+  const countEl=badge.querySelector('[data-event-count]');if(countEl)countEl.textContent=String(count);
+  badge.title=count?`${count} active event record${count===1?'':'s'} for this bridge`:'No active events';
+  badge.setAttribute('aria-label',count?`${count} active event record${count===1?'':'s'}`:'');
+ });
+}
 function inspectionYearOf(r){const y=Number(r.inspection_year);if(Number.isFinite(y)&&y>1900)return y;const d=r.inspection_date?new Date(r.inspection_date):null;return d&&!Number.isNaN(d.getTime())?d.getFullYear():null;}
 function conditionLabel(r){
  const raw=String(r?.overall_condition_rating||'').trim();
@@ -2528,7 +2879,7 @@ async function loadBridgeEventSummary(){
    isGuest?client.from('bridge_dashboard_condition_summary').select('*').order('inspection_year',{ascending:false}):client.from('inspection_records').select('*').order('inspection_date',{ascending:false})
   ]);
   if(eventRes.error)throw eventRes.error;if(inspectionRes.error)throw inspectionRes.error;
-  dashboardEventRows=eventRes.data||[];const inspections=inspectionRes.data||[];
+  dashboardEventRows=eventRes.data||[];refreshInventoryEventIndicators();const inspections=inspectionRes.data||[];
   const years=inspections.map(inspectionYearOf).filter(Boolean);latestYearValue=years.length?Math.max(...years):null;
   const latestByBridge=new Map();
   inspections.filter(r=>inspectionYearOf(r)===latestYearValue).forEach(r=>{
@@ -2550,6 +2901,7 @@ async function loadBridgeEventSummary(){
   document.getElementById('viewAllActiveEvents').onclick=()=>openEventSummary('concern');
  }catch(err){
   console.warn('Bridge event/inspection summary unavailable:',err.message);
+  dashboardEventRows=[];refreshInventoryEventIndicators();
   document.getElementById('conditionDistribution').innerHTML=`<div class="event-kpi-empty">Unable to load latest inspection distribution: ${escapeHtml(err.message)}</div>`;
   document.getElementById('conditionLatestYear').textContent='Inspection data unavailable';concernEl.textContent='—';
   document.getElementById('activeEventPreview').innerHTML='<div class="event-kpi-empty">Active event data is unavailable. Check database migration and access policies.</div>';
@@ -2866,19 +3218,34 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
  const client=window.exmidSupabase; if(!client)return;
  const page=document.getElementById('dataManagementPage'), nav=document.getElementById('dataManagementNav');
  if(!page||!nav)return;
- const $=id=>document.getElementById(id); let tab='bridges', rows=[], editingId=null, bridgeOptions=[], sortKey=null, sortDir=1, pageNo=1, pageSize=10;
+ const $=id=>document.getElementById(id); let tab='bridges', rows=[], editingId=null, bridgeOptions=[], sortKey=null, sortDir=1, pageNo=1, pageSize=10, detailsSelectedId='';
  const role=()=>window.exmidCurrentProfile?.role;
  const canEdit=()=>['admin','editor'].includes(role())&&window.exmidCurrentProfile?.is_active!==false;
  const isAdmin=()=>role()==='admin';
  const configs={
  bridges:{table:'bridge_inventory',title:'Bridge Inventory',pk:'bridge_id',cols:['bridge_id','bridge_name','crossing','location','bridge_type','bridge_length','bridge_width','no_span','main_span_length','connect_from','connect_to','distance','opening_year','managing_dpt'],labels:['Bridge ID','Bridge Name','Crossing','Location','Bridge Type','Length (m)','Width (m)','No. of Spans','Main Span (m)','Connect From','Connect To','Distance','Opening Year','Managing Department'],list:['bridge_id','bridge_name','crossing','bridge_type'],required:['bridge_id','bridge_name']},
- details:{table:'bridge_details',title:'Bridge Details',pk:'bridge_id',cols:['bridge_id','province','district','latitude','longitude','river_basin','construction_start_date','construction_completion_date','superstructure_type','carriageway_width','navigation_clearance','contractor','consultant','asset_owner','managing_agency'],labels:['Bridge ID','Province','District','Latitude','Longitude','River Basin','Construction Start Date','Construction Completion Date','Superstructure Type','Carriageway Width','Navigation Clearance','Contractor','Consultant','Asset Owner','Managing Agency'],list:['bridge_id','province','district','superstructure_type']},
+ details:{table:'bridge_details',title:'Bridge Details',pk:'bridge_id',cols:['bridge_id','bridge_name','location','district','commune','latitude','longitude','crossing','connect_from','connect_to','construction_start_date','construction_completion_date','opening_year','construction_cost','currency','project_name','contract_number','funding_source','funding_scheme','contractor','consultant','designer','asset_owner','operator','managing_agency','managing_department','maintenance_responsibility','management_model','operational_status','concession_start_date','concession_end_date','warranty_period','distance','remarks','bridge_type','superstructure_type','substructure_type','foundation_type','deck_type','surface_type','bridge_length','approach_road_length','total_length','bridge_width','carriageway_width','sidewalk_width','curb_width','navigation_clearance','design_load','design_speed','number_of_spans','main_span_length','number_of_piers','number_of_abutments'],labels:['Bridge ID','Bridge Name','Location','District','Commune','Latitude','Longitude','Crossing','Connect From','Connect To','Construction Start Date','Construction Completion Date','Opening Year','Construction Cost','Currency','Project Name','Contract Number','Funding Source','Funding Scheme','Contractor','Consultant','Designer','Asset Owner','Operator','Managing Agency','Managing Department','Maintenance Responsibility','Management Model','Operational Status','Concession Start Date','Concession End Date','Warranty Period','Distance from Phnom Penh (km)','Remarks','Bridge Type','Superstructure Type','Substructure Type','Foundation Type','Deck Type','Surface Type','Bridge Length (m)','Approach Road Length (m)','Total Length (m)','Bridge Width (m)','Carriageway Width (m)','Sidewalk Width (m)','Curb Width (m)','Navigation Clearance (m)','Design Load','Design Speed (km/h)','Number of Spans','Main Span Length (m)','Number of Piers','Number of Abutments'],list:['bridge_id','bridge_name','location','district','bridge_type']},
  inspections:{table:'inspection_records',title:'Inspection Records',pk:'id',cols:['bridge_id','inspection_date','inspection_year','inspection_type','inspection_level','inspected_by','inspection_organization','overall_condition_rating','overall_condition_score','inspection_summary','recommendations','report_number','report_status','next_inspection_date','source_reference','remarks'],labels:['Bridge ID','Inspection Date','Inspection Year','Inspection Type','Inspection Level','Inspected By','Organization','Overall Condition Rating','Overall Condition Score','Inspection Summary','Recommendations','Report Number','Report Status','Next Inspection Date','Source Reference','Remarks'],list:['bridge_id','inspection_year','inspection_level','overall_condition_rating']},
  maintenance:{table:'maintenance_records',title:'Maintenance Records',pk:'id',cols:['bridge_id','maintenance_date','maintenance_year','maintenance_type','work_category','work_description','location_or_component','quantity','unit','estimated_cost','actual_cost','currency','funding_source','contractor','status','reference_number','remarks','source_reference'],labels:['Bridge ID','Maintenance Date','Maintenance Year','Maintenance Type','Work Category','Work Description','Location / Component','Quantity','Unit','Estimated Cost','Actual Cost','Currency','Funding Source','Contractor','Status','Reference Number','Remarks','Source Reference'],list:['bridge_id','maintenance_year','work_category','quantity','unit']},
  photos:{table:'bridge_photos',title:'Bridge Photos',pk:'id',cols:['bridge_id','photo_category','file_name','storage_bucket','file_path','mime_type','description','display_order','is_primary','source_reference'],labels:['Bridge ID','Photo Category','File Name','Storage Bucket','Storage File Path','MIME Type','Description','Display Order','Primary Photo','Source Reference'],list:['bridge_id','photo_category','file_name','description']},
  events:{table:'bridge_events',title:'Significant Event Register',pk:'id',cols:['bridge_id','event_date','event_type','event_title','description','severity','affected_components','observed_impact','immediate_action','follow_up_action','event_status','resolution_description','resolution_date','resolution_remarks'],labels:['Bridge ID','Event Date','Event Type','Event Title','Description','Severity','Affected Components','Observed Impact','Immediate Action','Follow-up Action','Event Status','Resolution / Solution Description','Resolution Date','Resolution Verification / Remarks'],list:['event_id','bridge_id','event_date','event_type','event_title','severity','event_status','created_by_name','updated_by_name'],required:['bridge_id','event_date','event_type','event_title']},
   logs:{table:'user_activity_logs',title:'User Activity Logs',pk:'id',cols:['created_at','actor_name','operation','table_name','record_id','summary'],labels:['Date / Time','User','Action','Table','Record ID','Summary'],list:['created_at','actor_name','operation','table_name','record_id','summary'],readonly:true}
  };
+ const detailFormGroups=[
+  {title:'Bridge Identification',fields:['bridge_name']},
+  {title:'Geographical Information',fields:['location','district','commune','latitude','longitude','crossing','distance','remarks']},
+  {title:'Connectivity',fields:['connect_from','connect_to']},
+  {title:'Construction',fields:['construction_start_date','construction_completion_date','opening_year','construction_cost','currency']},
+  {title:'Project Information',fields:['project_name','contract_number','funding_source','funding_scheme']},
+  {title:'Project Parties',fields:['contractor','consultant','designer']},
+  {title:'Asset Management',fields:['asset_owner','operator','managing_agency','managing_department','maintenance_responsibility','management_model']},
+  {title:'Operations and Concession',fields:['operational_status','concession_start_date','concession_end_date','warranty_period']},
+  {title:'Structural Systems',fields:['bridge_type','superstructure_type','substructure_type','foundation_type']},
+  {title:'Deck and Surface',fields:['deck_type','surface_type']},
+  {title:'Dimensions and Clearances',fields:['bridge_length','approach_road_length','total_length','bridge_width','carriageway_width','sidewalk_width','curb_width','navigation_clearance']},
+  {title:'Design Criteria',fields:['design_load','design_speed']},
+  {title:'Structural Components',fields:['number_of_spans','main_span_length','number_of_piers','number_of_abutments']}
+ ];
  function msg(id,text,kind=''){const e=$(id);e.textContent=text;e.className='dm-msg '+kind;}
  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  window.exmidSwitchWorkspace=function(target){
@@ -2905,30 +3272,49 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
  async function showPageAndLoad(){if(!canEdit())return;showPage(true);await loadBridgeOptions();switchTab(tab);}
  nav.addEventListener('click',showPageAndLoad);$('dmBack').addEventListener('click',()=>showPage(false));
  document.querySelectorAll('[data-dm-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.dmTab)));
- $('dmRefresh').addEventListener('click',async()=>{await loadBridgeOptions();await loadRows();});$('dmClear').addEventListener('click',()=>resetForm());$('dmSearch').addEventListener('input',()=>{pageNo=1;renderRows();});
+ $('dmRefresh').addEventListener('click',async()=>{await loadBridgeOptions();await loadRows();});$('dmClear').addEventListener('click',()=>{if(tab==='details')startNewDetails();else resetForm();});$('dmSearch').addEventListener('input',()=>{pageNo=1;renderRows();});
  $('dmPageSize').addEventListener('change',e=>{pageSize=Number(e.target.value)||10;pageNo=1;renderRows();});$('dmPrevPage').addEventListener('click',()=>{if(pageNo>1){pageNo--;renderRows();}});$('dmNextPage').addEventListener('click',()=>{pageNo++;renderRows();});
- function switchTab(t){if(t==='logs'&&!isAdmin())return;tab=t;document.getElementById('dataManagementPage').classList.toggle('logs-view',t==='logs');editingId=null;sortKey=configs[t].list[0];sortDir=1;pageNo=1;document.querySelectorAll('[data-dm-tab]').forEach(b=>b.classList.toggle('active',b.dataset.dmTab===t));$('dmListTitle').textContent=configs[t].title;$('dmFormTitle').textContent=t==='logs'?'Activity Log Details':'Add / Edit '+configs[t].title;$('dmSearch').value='';const formPanel=$('dmForm')?.closest('.dm-panel');if(formPanel)formPanel.style.display=configs[t].readonly?'none':'';buildForm();loadRows();}
- function buildForm(data={}){const c=configs[tab];if(c.readonly){$('dmFields').innerHTML='';return;}$('dmFields').innerHTML=c.cols.map((k,i)=>{const v=data[k]??'';if(k==='bridge_id')return `<div class="dm-field"><label>${c.labels[i]}</label>${tab==='bridges'?`<input name="bridge_id" type="text" value="${esc(v)}" required>`:bridgeSelectHtml(v)}</div>`;
- const opts=tab==='events'&&k==='event_type'?['Flood','Collision','Fire','Earthquake','Scour','Vessel Impact','Extreme Weather','Overloading','Vandalism','Other']:tab==='events'&&k==='severity'?['Low','Moderate','High','Critical']:tab==='events'&&k==='event_status'?['Open','Under Investigation','Monitoring','Resolved']:null;
- if(opts)return `<div class="dm-field"><label>${c.labels[i]}</label><select name="${k}" ${c.required?.includes(k)?'required':''}><option value="">Select…</option>${opts.map(o=>`<option value="${esc(o)}" ${String(v)===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
- if(k==='is_primary')return `<div class="dm-field"><label>${c.labels[i]}</label><select name="${k}"><option value="false" ${String(v)!=='true'?'selected':''}>No</option><option value="true" ${String(v)==='true'?'selected':''}>Yes</option></select></div>`;
- const isLong=tab==='events'&&['description','affected_components','observed_impact','immediate_action','follow_up_action','resolution_description','resolution_remarks'].includes(k);
- if(isLong)return `<div class="dm-field ${['resolution_description','resolution_date','resolution_remarks'].includes(k)?'event-resolution-field':''}" ${['resolution_description','resolution_date','resolution_remarks'].includes(k)?'data-resolution-field style="display:none"':''}><label>${c.labels[i]}</label><textarea name="${k}" rows="3">${esc(v)}</textarea></div>`;
- if(tab==='events'&&k==='resolution_date')return `<div class="dm-field event-resolution-field" data-resolution-field style="display:none"><label>${c.labels[i]}</label><input name="${k}" type="date" value="${esc(v)}"></div>`;
- let type=/date/.test(k)?'date':(/quantity|cost|score|length|width|span|distance|year|order|latitude|longitude|clearance/.test(k)?'number':'text');
- return `<div class="dm-field"><label>${c.labels[i]}</label><input name="${k}" type="${type}" ${type==='number'?'step="any"':''} value="${esc(v)}" ${c.required?.includes(k)?'required':''}></div>`;
- }).join('')+(tab==='photos'?'<div class="dm-field"><label>Upload Image File (optional)</label><input id="dmPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"></div>':tab==='events'?'<div class="dm-field"><label data-event-photo-label>Event Photographs (maximum 5 per registration/update)</label><input id="dmEventPhotos" type="file" multiple accept="image/jpeg,image/png,image/webp"><div id="dmEventPhotoCount" class="dm-sub">0 / 5 photos selected</div><div id="dmEventPhotoCaptions"></div></div><div class="dm-field"><label data-event-doc-label>Supporting Documents (multiple)</label><input id="dmEventDocs" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx"></div><div class="dm-note">Photos are limited to five per registration or update. Supporting documents are not included in the photo limit. All attachments are stored privately.</div>':'');if($('dmBridgeId'))$('dmBridgeId').addEventListener('change',populateBridgeFields);if(tab==='events'){const status=$('dmFields').querySelector('[name=event_status]'),toggleResolution=()=>{const resolved=String(status?.value||'').toLowerCase()==='resolved';$('dmFields').querySelectorAll('[data-resolution-field]').forEach(el=>el.style.display=resolved?'':'none');const photoLabel=$('dmFields').querySelector('[data-event-photo-label]'),docLabel=$('dmFields').querySelector('[data-event-doc-label]');if(photoLabel)photoLabel.textContent=resolved?'After-repair / Resolution Photographs (maximum 5)':'Event Photographs (maximum 5 per registration/update)';if(docLabel)docLabel.textContent=resolved?'Resolution Supporting Documents':'Supporting Documents';};status?.addEventListener('change',toggleResolution);toggleResolution();$('dmEventPhotos')?.addEventListener('change',e=>{const files=Array.from(e.target.files||[]);if(files.length>5){e.target.value='';$('dmEventPhotoCount').textContent='0 / 5 photos selected';msg('dmFormMsg','You can upload a maximum of 5 photos per event registration or update.','error');return;}if($('dmEventPhotoCount'))$('dmEventPhotoCount').textContent=`${files.length} / 5 photos selected`;const box=$('dmEventPhotoCaptions');box.innerHTML=files.map((f,i)=>`<div class="event-photo-caption-input"><label>${esc(f.name)} — Caption</label><input type="text" data-photo-caption="${i}" placeholder="e.g. Scour around pier P3"></div>`).join('');});}}
+ function switchTab(t){if(t==='logs'&&!isAdmin())return;tab=t;document.getElementById('dataManagementPage').classList.toggle('logs-view',t==='logs');document.getElementById('dataManagementPage').classList.toggle('details-workspace',t==='details');editingId=null;if(t!=='details')detailsSelectedId='';sortKey=configs[t].list[0];sortDir=1;pageNo=1;document.querySelectorAll('[data-dm-tab]').forEach(b=>b.classList.toggle('active',b.dataset.dmTab===t));$('dmListTitle').textContent=t==='details'?'Bridge List':configs[t].title;$('dmFormTitle').textContent=t==='logs'?'Activity Log Details':'Add / Edit '+configs[t].title;$('dmSearch').value='';const formPanel=$('dmForm')?.closest('.dm-panel');if(formPanel)formPanel.style.display=configs[t].readonly?'none':'';const detailsList=$('detailsBridgeList');if(detailsList)detailsList.remove();$('dmBody').parentElement.style.display='';$('dmPagination').style.display='';buildForm();if(t==='details'){const listPanel=$('dmListTitle').closest('.dm-panel');let head=listPanel.querySelector('.details-list-head');if(!head){head=document.createElement('div');head.className='details-list-head';head.innerHTML='<h2>Bridge List</h2><button type="button" class="details-add-btn" id="detailsAddNew">＋ Add New</button>';listPanel.insertBefore(head,listPanel.firstChild);}head.querySelector('#detailsAddNew').onclick=startNewDetails;}else{const head=$('dmListTitle').closest('.dm-panel').querySelector('.details-list-head');if(head)head.remove();}loadRows();}
+ function buildForm(data={}){
+  const c=configs[tab];
+  if(c.readonly){$('dmFields').innerHTML='';return;}
+  const renderField=(k)=>{
+   const i=c.cols.indexOf(k),v=data[k]??'',label=c.labels[i]||niceKey(k);
+   if(k==='bridge_id')return `<div class="dm-field"><label>${label}</label>${tab==='bridges'?`<input name="bridge_id" type="text" value="${esc(v)}" required>`:bridgeSelectHtml(v)}</div>`;
+   const opts=tab==='events'&&k==='event_type'?['Flood','Collision','Fire','Earthquake','Scour','Vessel Impact','Extreme Weather','Overloading','Vandalism','Other']:tab==='events'&&k==='severity'?['Low','Moderate','High','Critical']:tab==='events'&&k==='event_status'?['Open','Under Investigation','Monitoring','Resolved']:null;
+   if(opts)return `<div class="dm-field"><label>${label}</label><select name="${k}" ${c.required?.includes(k)?'required':''}><option value="">Select…</option>${opts.map(o=>`<option value="${esc(o)}" ${String(v)===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+   if(k==='is_primary')return `<div class="dm-field"><label>${label}</label><select name="${k}"><option value="false" ${String(v)!=='true'?'selected':''}>No</option><option value="true" ${String(v)==='true'?'selected':''}>Yes</option></select></div>`;
+   const isLong=(tab==='events'&&['description','affected_components','observed_impact','immediate_action','follow_up_action','resolution_description','resolution_remarks'].includes(k))||(tab==='details'&&k==='remarks');
+   if(isLong)return `<div class="dm-field ${['resolution_description','resolution_date','resolution_remarks'].includes(k)?'event-resolution-field':''}" ${['resolution_description','resolution_date','resolution_remarks'].includes(k)?'data-resolution-field style="display:none"':''}><label>${label}</label><textarea name="${k}" rows="3">${esc(v)}</textarea></div>`;
+   if(tab==='events'&&k==='resolution_date')return `<div class="dm-field event-resolution-field" data-resolution-field style="display:none"><label>${label}</label><input name="${k}" type="date" value="${esc(v)}"></div>`;
+   let type=/date/.test(k)?'date':(/quantity|cost|score|length|width|span|distance|year|order|latitude|longitude|clearance|number_of_/.test(k)?'number':'text');
+   return `<div class="dm-field"><label>${label}</label><input name="${k}" type="${type}" ${type==='number'?'step="any"':''} value="${esc(v)}" ${c.required?.includes(k)?'required':''}></div>`;
+  };
+  if(tab==='details'){
+   const bridgeIdField=renderField('bridge_id');
+   const tabs=detailFormGroups.map((g,i)=>`<button type="button" class="details-form-tab ${i===0?'active':''}" data-details-form-tab="${i}" role="tab" aria-selected="${i===0?'true':'false'}">${esc(g.title)}</button>`).join('');
+   const panels=detailFormGroups.map((g,i)=>`<section class="details-form-panel ${i===0?'active':''}" data-details-form-panel="${i}" role="tabpanel"><h3>${esc(g.title)}</h3><div class="details-form-fields">${g.fields.map(renderField).join('')}</div></section>`).join('');
+   $('dmFields').innerHTML=`<div class="details-editor-top"><div class="dm-sub">Select a bridge from the list, or choose a Bridge ID below. All categories are saved together.</div></div><div class="details-bridge-selector">${bridgeIdField}<p>Selecting a Bridge ID loads its current information.</p></div><div class="details-category-layout"><nav class="details-form-tabs" role="tablist" aria-label="Bridge detail categories">${tabs}</nav><div class="details-form-panels">${panels}</div></div>`;
+   $('dmFields').querySelectorAll('[data-details-form-tab]').forEach(btn=>btn.addEventListener('click',()=>{const idx=btn.dataset.detailsFormTab;$('dmFields').querySelectorAll('[data-details-form-tab]').forEach(x=>{const active=x===btn;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active));});$('dmFields').querySelectorAll('[data-details-form-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.detailsFormPanel===idx));}));
+  }else{
+   $('dmFields').innerHTML=c.cols.map(renderField).join('');
+  }
+  if($('dmBridgeId'))$('dmBridgeId').addEventListener('change',e=>{if(tab==='details'&&e.target.value)selectDetailsBridge(e.target.value);else populateBridgeFields();});
+  if(tab==='events'){const status=$('dmFields').querySelector('[name=event_status]'),toggleResolution=()=>{const resolved=String(status?.value||'').toLowerCase()==='resolved';$('dmFields').querySelectorAll('[data-resolution-field]').forEach(el=>el.style.display=resolved?'':'none');const photoLabel=$('dmFields').querySelector('[data-event-photo-label]'),docLabel=$('dmFields').querySelector('[data-event-doc-label]');if(photoLabel)photoLabel.textContent=resolved?'After-repair / Resolution Photographs (maximum 5)':'Event Photographs (maximum 5 per registration/update)';if(docLabel)docLabel.textContent=resolved?'Resolution Supporting Documents':'Supporting Documents';};status?.addEventListener('change',toggleResolution);toggleResolution();$('dmEventPhotos')?.addEventListener('change',e=>{const files=Array.from(e.target.files||[]);if(files.length>5){e.target.value='';$('dmEventPhotoCount').textContent='0 / 5 photos selected';msg('dmFormMsg','You can upload a maximum of 5 photos per event registration or update.','error');return;}if($('dmEventPhotoCount'))$('dmEventPhotoCount').textContent=`${files.length} / 5 photos selected`;const box=$('dmEventPhotoCaptions');box.innerHTML=files.map((f,i)=>`<div class="event-photo-caption-input"><label>${esc(f.name)} — Caption</label><input type="text" data-photo-caption="${i}" placeholder="e.g. Scour around pier P3"></div>`).join('');});}
+ }
  function resetForm(){editingId=null;buildForm();$('dmFormTitle').textContent='Add / Edit '+configs[tab].title;$('dmSave').textContent='Save Record';msg('dmFormMsg','');}
- async function loadRows(){const c=configs[tab];if(tab==='logs'&&!isAdmin())return;msg('dmListMsg','Loading records…');const orderCol=c.pk==='id'?'created_at':c.pk;try{rows=await fetchAllRows(c.table,orderCol);if(tab==='logs'){const ids=[...new Set(rows.map(r=>r.actor_id).filter(Boolean))];if(ids.length){const {data:profiles}=await client.from('user_profiles').select('id,display_name').in('id',ids);const names=new Map((profiles||[]).map(p=>[p.id,p.display_name]));rows=rows.map(r=>({...r,actor_name:names.get(r.actor_id)||r.actor_email||r.actor_id||'System',summary:r.summary||r.record_label||''}));}}else if(tab==='events'){const ids=[...new Set(rows.flatMap(r=>[r.created_by,r.updated_by]).filter(Boolean))];if(ids.length){const {data:profiles}=await client.from('user_profiles').select('id,display_name').in('id',ids);const names=new Map((profiles||[]).map(p=>[p.id,p.display_name]));rows=rows.map(r=>({...r,created_by_name:names.get(r.created_by)||r.created_by||'—',updated_by_name:names.get(r.updated_by)||r.updated_by||'—'}));}}pageNo=1;renderRows();msg('dmListMsg',`${rows.length.toLocaleString()} records loaded.`,'ok');}catch(error){rows=[];renderRows();msg('dmListMsg',error.message,'error');}}
+ async function loadRows(){const c=configs[tab];if(tab==='logs'&&!isAdmin())return;msg('dmListMsg','Loading records…');const orderCol=c.pk==='id'?'created_at':c.pk;try{rows=await fetchAllRows(c.table,orderCol);if(tab==='details'){const detailMap=new Map(rows.map(r=>[String(r.bridge_id),r]));rows=bridgeOptions.map(inv=>({...inv,...(detailMap.get(String(inv.bridge_id))||{}),bridge_id:inv.bridge_id,_details_exists:detailMap.has(String(inv.bridge_id))}));}if(tab==='logs'){const ids=[...new Set(rows.map(r=>r.actor_id).filter(Boolean))];if(ids.length){const {data:profiles}=await client.from('user_profiles').select('id,display_name').in('id',ids);const names=new Map((profiles||[]).map(p=>[p.id,p.display_name]));rows=rows.map(r=>({...r,actor_name:names.get(r.actor_id)||r.actor_email||r.actor_id||'System',summary:r.summary||r.record_label||''}));}}else if(tab==='events'){const ids=[...new Set(rows.flatMap(r=>[r.created_by,r.updated_by]).filter(Boolean))];if(ids.length){const {data:profiles}=await client.from('user_profiles').select('id,display_name').in('id',ids);const names=new Map((profiles||[]).map(p=>[p.id,p.display_name]));rows=rows.map(r=>({...r,created_by_name:names.get(r.created_by)||r.created_by||'—',updated_by_name:names.get(r.updated_by)||r.updated_by||'—'}));}}pageNo=1;renderRows();msg('dmListMsg',`${rows.length.toLocaleString()} records loaded.`,'ok');}catch(error){rows=[];renderRows();msg('dmListMsg',error.message,'error');}}
+ async function selectDetailsBridge(id){if(tab!=='details')return;detailsSelectedId=String(id);const inventory=bridgeOptions.find(x=>String(x.bridge_id)===String(id))||{};let detail=rows.find(x=>String(x.bridge_id)===String(id)&&x._details_exists);if(detail){editingId=String(id);buildForm(detail);$('dmFormTitle').textContent='Edit Bridge Details · '+id;$('dmSave').textContent='Update Details';msg('dmFormMsg','Existing bridge details loaded.');}else{editingId=null;buildForm({...inventory,bridge_id:id});$('dmFormTitle').textContent='Add Bridge Details · '+id;$('dmSave').textContent='Save Details';msg('dmFormMsg','No detail record exists yet. Complete the fields and save to create one.');}await populateBridgeFields();renderRows();$('dmFormTitle').scrollIntoView({behavior:'smooth',block:'nearest'});}
+ function startNewDetails(){detailsSelectedId='';editingId=null;buildForm({});$('dmFormTitle').textContent='Add Bridge Details';$('dmSave').textContent='Save Details';msg('dmFormMsg','Select a Bridge ID to begin a new detail record.');renderRows();}
  function compareValues(a,b){if(a==null&&b==null)return 0;if(a==null)return 1;if(b==null)return -1;const na=Number(a),nb=Number(b);if(String(a).trim()!==''&&String(b).trim()!==''&&Number.isFinite(na)&&Number.isFinite(nb))return na-nb;return String(a).localeCompare(String(b),undefined,{numeric:true,sensitivity:'base'});}
- function renderRows(){const c=configs[tab],q=$('dmSearch').value.trim().toLowerCase(),filtered=rows.filter(r=>!q||c.list.some(k=>String(r[k]??'').toLowerCase().includes(q)));const key=sortKey||c.list[0];filtered.sort((a,b)=>compareValues(a[key],b[key])*sortDir);const total=filtered.length,pages=Math.max(1,Math.ceil(total/pageSize));if(pageNo>pages)pageNo=pages;const start=(pageNo-1)*pageSize,visible=filtered.slice(start,start+pageSize);$('dmHead').innerHTML='<tr>'+c.list.map(k=>`<th data-sort="${esc(k)}">${esc(c.labels[c.cols.indexOf(k)]||k)}<span class="sort-mark">${key===k?(sortDir===1?'▲':'▼'):'↕'}</span></th>`).join('')+(c.readonly?'':'<th>Actions</th>')+'</tr>';$('dmBody').innerHTML=visible.length?visible.map(r=>`<tr class="dm-row-clickable" data-record="${esc(r[c.pk])}">${c.list.map(k=>`<td>${esc(r[k])}</td>`).join('')}${c.readonly?'':`<td><button class="dm-btn" data-edit="${esc(r[c.pk])}">Edit</button> <button class="dm-btn danger" data-delete="${esc(r[c.pk])}" ${!canEdit()?'disabled':''}>Delete</button></td>`}</tr>`).join(''):`<tr><td colspan="${c.list.length+(c.readonly?0:1)}">No records found.</td></tr>`;$('dmHead').querySelectorAll('[data-sort]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.sort;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1;}pageNo=1;renderRows();}));$('dmBody').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();editRow(b.dataset.edit)}));$('dmBody').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();deleteRow(b.dataset.delete)}));$('dmBody').querySelectorAll('[data-record]').forEach(row=>row.addEventListener('click',()=>showRecordDetail(row.dataset.record)));$('dmPageInfo').textContent=total?`Showing ${start+1}–${Math.min(start+pageSize,total)} of ${total} records`:'0 records';$('dmPrevPage').disabled=pageNo<=1;$('dmNextPage').disabled=pageNo>=pages;}
+ function renderRows(){const c=configs[tab],q=$('dmSearch').value.trim().toLowerCase();if(tab==='details'){const filtered=rows.filter(r=>[r.bridge_id,r.bridge_name,r.location,r.district,r.bridge_type,r.crossing].some(v=>String(v??'').toLowerCase().includes(q)));$('dmHead').innerHTML='';$('dmBody').innerHTML='';$('dmListTitle').textContent='Bridge List';$('dmSearch').placeholder='Search bridge ID or name…';$('dmPagination').style.display='none';const panel=$('dmBody').parentElement;let list=$('detailsBridgeList');if(!list){list=document.createElement('div');list.id='detailsBridgeList';list.className='details-bridge-list';panel.after(list);}list.innerHTML=filtered.length?filtered.map(r=>`<div role="button" tabindex="0" class="details-bridge-item ${String(r.bridge_id)===String(detailsSelectedId)?'active':''}" data-details-select="${esc(r.bridge_id)}"><strong>${esc(r.bridge_id)} · ${esc(r.bridge_name||'Unnamed bridge')}</strong><span>${esc([r.location,r.district,r.bridge_type].filter(Boolean).join(' · ')||'Location / type not recorded')} · ${r._details_exists?'Details available':'Details not entered'}</span>${r._details_exists?`<span class="details-bridge-actions"><button type="button" data-details-delete="${esc(r.bridge_id)}" ${!canEdit()?'disabled':''}>Delete details</button></span>`:''}</div>`).join(''):'<div class="details-bridge-empty">No matching bridges found.</div>';$('dmBody').parentElement.style.display='none';$('dmListMsg').textContent=`${filtered.length} of ${rows.length} bridges`;list.querySelectorAll('[data-details-select]').forEach(btn=>{btn.addEventListener('click',e=>{if(e.target.closest('[data-details-delete]'))return;selectDetailsBridge(btn.dataset.detailsSelect);});btn.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('[data-details-delete]')){e.preventDefault();selectDetailsBridge(btn.dataset.detailsSelect);}});});list.querySelectorAll('[data-details-delete]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();deleteRow(btn.dataset.detailsDelete);}));return;}$('dmBody').parentElement.style.display='';const list=$('detailsBridgeList');if(list)list.remove();$('dmPagination').style.display='';$('dmSearch').placeholder='Search records…';const filtered=rows.filter(r=>!q||c.list.some(k=>String(r[k]??'').toLowerCase().includes(q)));const key=sortKey||c.list[0];filtered.sort((a,b)=>compareValues(a[key],b[key])*sortDir);const total=filtered.length,pages=Math.max(1,Math.ceil(total/pageSize));if(pageNo>pages)pageNo=pages;const start=(pageNo-1)*pageSize,visible=filtered.slice(start,start+pageSize);$('dmHead').innerHTML='<tr>'+c.list.map(k=>`<th data-sort="${esc(k)}">${esc(c.labels[c.cols.indexOf(k)]||k)}<span class="sort-mark">${key===k?(sortDir===1?'▲':'▼'):'↕'}</span></th>`).join('')+(c.readonly?'':'<th>Actions</th>')+'</tr>';$('dmBody').innerHTML=visible.length?visible.map(r=>`<tr class="dm-row-clickable" data-record="${esc(r[c.pk])}">${c.list.map(k=>`<td>${esc(r[k])}</td>`).join('')}${c.readonly?'':`<td><button class="dm-btn" data-edit="${esc(r[c.pk])}">Edit</button> <button class="dm-btn danger" data-delete="${esc(r[c.pk])}" ${!canEdit()?'disabled':''}>Delete</button></td>`}</tr>`).join(''):`<tr><td colspan="${c.list.length+(c.readonly?0:1)}">No records found.</td></tr>`;$('dmHead').querySelectorAll('[data-sort]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.sort;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1;}pageNo=1;renderRows();}));$('dmBody').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();editRow(b.dataset.edit)}));$('dmBody').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();deleteRow(b.dataset.delete)}));$('dmBody').querySelectorAll('[data-record]').forEach(row=>row.addEventListener('click',()=>showRecordDetail(row.dataset.record)));$('dmPageInfo').textContent=total?`Showing ${start+1}–${Math.min(start+pageSize,total)} of ${total} records`:'0 records';$('dmPrevPage').disabled=pageNo<=1;$('dmNextPage').disabled=pageNo>=pages;}
   function niceKey(k){return String(k).replace(/_/g,' ').replace(/\\b\\w/g,x=>x.toUpperCase());}
   async function showRecordDetail(id){const c=configs[tab],r=rows.find(x=>String(x[c.pk])===String(id));if(!r)return;$('recordDetailTitle').textContent=tab==='logs'?'Activity Log':`${c.title} · ${r.bridge_id||r.event_id||r[c.pk]||''}`;const entries=Object.entries(r).filter(([k])=>!['actor_name','summary'].includes(k));const rowsHtml=entries.map(([k,v])=>`<tr><th>${esc(niceKey(k))}</th><td>${esc(v===null||v===undefined||v===''?'—':typeof v==='object'?JSON.stringify(v):v)}</td></tr>`).join('');let createdBy=r.created_by||r.actor_name||'Not recorded',updatedBy=r.updated_by||'Not recorded';try{const ids=[r.created_by,r.updated_by].filter(Boolean);if(ids.length){const {data}=await client.from('user_profiles').select('id,display_name').in('id',ids);const map=new Map((data||[]).map(p=>[p.id,p.display_name]));createdBy=map.get(r.created_by)||createdBy;updatedBy=map.get(r.updated_by)||updatedBy;}}catch(_){}const audit=`<div class="record-meta-grid"><div class="record-meta"><label>Created By</label><span>${esc(createdBy)}</span></div><div class="record-meta"><label>Created At</label><span>${esc(r.created_at||'—')}</span></div><div class="record-meta"><label>Last Updated By</label><span>${esc(updatedBy)}</span></div><div class="record-meta"><label>Last Updated At</label><span>${esc(r.updated_at||'—')}</span></div></div>`;$('recordDetailContent').innerHTML=`<table class="record-data-table"><tbody>${rowsHtml}</tbody></table>${tab==='logs'?'':audit}`;$('recordDetailModal').classList.add('open');$('recordDetailModal').setAttribute('aria-hidden','false');}
   function closeRecordDetail(){$('recordDetailModal').classList.remove('open');$('recordDetailModal').setAttribute('aria-hidden','true');}
   $('recordDetailClose').addEventListener('click',closeRecordDetail);
   $('recordDetailModal').addEventListener('click',e=>{if(e.target.id==='recordDetailModal')closeRecordDetail();});
   function editRow(id){if(!canEdit())return;const c=configs[tab],r=rows.find(x=>String(x[c.pk])===String(id));if(!r)return;editingId=id;buildForm(r);$('dmFormTitle').textContent='Edit '+c.title;$('dmSave').textContent='Update Record';msg('dmFormMsg','Editing selected record.');}
- $('dmForm').addEventListener('submit',async e=>{e.preventDefault();if(!canEdit())return msg('dmFormMsg','Your role does not permit editing.','error');const c=configs[tab],fd=new FormData(e.currentTarget),payload={};for(const k of c.cols){let v=fd.get(k);if(v===null||v==='')payload[k]=null;else if(['is_primary'].includes(k))payload[k]=v==='true';else if(/quantity|cost|score|length|width|span|distance|year|order|latitude|longitude|clearance/.test(k))payload[k]=Number(v);else payload[k]=v;}if(!editingId&&c.pk==='id')delete payload.id;if(tab==='events'){const photoCount=$('dmEventPhotos')?.files?.length||0;if(photoCount>5)return msg('dmFormMsg','A maximum of 5 photos is allowed per registration or update.','error');if(String(payload.event_status||'').toLowerCase()==='resolved'&&!String(payload.resolution_description||'').trim())return msg('dmFormMsg','Please provide the resolution / solution description before marking this event as Resolved.','error');if(String(payload.event_status||'').toLowerCase()!=='resolved'){payload.resolution_description=null;payload.resolution_date=null;payload.resolution_remarks=null;}else if(!payload.resolution_date)payload.resolution_date=new Date().toISOString().slice(0,10);}if(tab==='photos'){const file=$('dmPhotoFile')?.files?.[0];if(file){if(!payload.bridge_id)return msg('dmFormMsg','Bridge ID is required before uploading a photo.','error');const bucket=payload.storage_bucket||'bridge-photos';payload.storage_bucket=bucket;const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=`${payload.bridge_id}/photos/${Date.now()}_${safeName}`;msg('dmFormMsg','Uploading photo…');const up=await client.storage.from(bucket).upload(path,file,{upsert:false,contentType:file.type});if(up.error)return msg('dmFormMsg',up.error.message,'error');payload.file_path=path;payload.file_name=payload.file_name||file.name;payload.mime_type=file.type;payload.file_size=file.size;}}msg('dmFormMsg','Saving…');let savedEventId=null;
+ $('dmForm').addEventListener('submit',async e=>{e.preventDefault();if(!canEdit())return msg('dmFormMsg','Your role does not permit editing.','error');const c=configs[tab],fd=new FormData(e.currentTarget),payload={};for(const k of c.cols){let v=fd.get(k);if(v===null||v==='')payload[k]=null;else if(['is_primary'].includes(k))payload[k]=v==='true';else if(/quantity|cost|score|length|width|span|distance|year|order|latitude|longitude|clearance|number_of_/.test(k))payload[k]=Number(v);else payload[k]=v;}if(!editingId&&c.pk==='id')delete payload.id;if(tab==='events'){const photoCount=$('dmEventPhotos')?.files?.length||0;if(photoCount>5)return msg('dmFormMsg','A maximum of 5 photos is allowed per registration or update.','error');if(String(payload.event_status||'').toLowerCase()==='resolved'&&!String(payload.resolution_description||'').trim())return msg('dmFormMsg','Please provide the resolution / solution description before marking this event as Resolved.','error');if(String(payload.event_status||'').toLowerCase()!=='resolved'){payload.resolution_description=null;payload.resolution_date=null;payload.resolution_remarks=null;}else if(!payload.resolution_date)payload.resolution_date=new Date().toISOString().slice(0,10);}if(tab==='photos'){const file=$('dmPhotoFile')?.files?.[0];if(file){if(!payload.bridge_id)return msg('dmFormMsg','Bridge ID is required before uploading a photo.','error');const bucket=payload.storage_bucket||'bridge-photos';payload.storage_bucket=bucket;const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=`${payload.bridge_id}/photos/${Date.now()}_${safeName}`;msg('dmFormMsg','Uploading photo…');const up=await client.storage.from(bucket).upload(path,file,{upsert:false,contentType:file.type});if(up.error)return msg('dmFormMsg',up.error.message,'error');payload.file_path=path;payload.file_name=payload.file_name||file.name;payload.mime_type=file.type;payload.file_size=file.size;}}msg('dmFormMsg','Saving…');let savedEventId=null;
  if(tab==='events'){
    let saveResult;
    if(editingId)saveResult=await client.from(c.table).update(payload).eq(c.pk,editingId).select('id,event_id').single();
@@ -2948,7 +3334,7 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
    msg('dmFormMsg',`${editingId?'Event updated':'Event recorded'}${evrow?.event_id?' · '+evrow.event_id:''}.`,'ok');
    resetForm();await loadRows();loadBridgeEventSummary();return;
  }
- let query=editingId?client.from(c.table).update(payload).eq(c.pk,editingId):client.from(c.table).insert(payload);const {error}=await query;if(error){msg('dmFormMsg',error.message,'error');return;}msg('dmFormMsg',editingId?'Record updated successfully.':'Record created successfully.','ok');resetForm();await loadRows();if(tab==='events')loadBridgeEventSummary();if(tab==='bridges'){await loadBridgeOptions();window.dispatchEvent(new Event('exmid:dashboard-ready'));}});
+ let query=editingId?client.from(c.table).update(payload).eq(c.pk,editingId):client.from(c.table).insert(payload);const {error}=await query;if(error){msg('dmFormMsg',error.message,'error');return;}const wasDetails=tab==='details',savedBridgeId=payload.bridge_id;msg('dmFormMsg',editingId?'Record updated successfully.':'Record created successfully.','ok');if(wasDetails){detailsSelectedId=String(savedBridgeId||'');editingId=String(savedBridgeId||'');await loadRows();await selectDetailsBridge(savedBridgeId);}else{resetForm();await loadRows();}if(tab==='events')loadBridgeEventSummary();if(tab==='bridges'){await loadBridgeOptions();window.dispatchEvent(new Event('exmid:dashboard-ready'));}});
  async function deleteRow(id){if(!canEdit())return;if(tab==='bridges'&&!isAdmin())return alert('Only administrators can delete bridge inventory records.');if(!confirm('Permanently delete this record? This action may be restricted if related records exist.'))return;const c=configs[tab];if(tab==='events'){const attachments=await client.from('bridge_event_attachments').select('storage_bucket,file_path').eq('event_id',id);if(!attachments.error&&attachments.data?.length){const byBucket={};attachments.data.forEach(a=>(byBucket[a.storage_bucket||'bridge-event-attachments']??=[]).push(a.file_path));for(const [bucket,paths] of Object.entries(byBucket)){const rm=await client.storage.from(bucket).remove(paths);if(rm.error){msg('dmListMsg','Attachment files could not be deleted: '+rm.error.message,'error');return;}}}}
  if(tab==='photos'){const photo=rows.find(r=>String(r[c.pk])===String(id));if(photo?.file_path){const rm=await client.storage.from(photo.storage_bucket||'bridge-photos').remove([photo.file_path]);if(rm.error){msg('dmListMsg','Storage file could not be deleted: '+rm.error.message,'error');return;}}}const {error}=await client.from(c.table).delete().eq(c.pk,id);if(error){msg('dmListMsg',error.message,'error');return;}if(String(editingId)===String(id))resetForm();await loadRows();if(tab==='events')loadBridgeEventSummary();if(tab==='bridges'){await loadBridgeOptions();window.dispatchEvent(new Event('exmid:dashboard-ready'));}}
  const observer=new MutationObserver(()=>{nav.style.display=canEdit()?'inline-block':'none';$('dmActivityLogsTab').style.display=isAdmin()?'':'none';});observer.observe(document.body,{attributes:true,attributeFilter:['data-exmid-role']});
@@ -2998,5 +3384,32 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
 })();
 </script>
 
+<script>
+/* Usability and accessibility helpers (no changes to data logic). */
+(()=>{
+ const $=id=>document.getElementById(id);
+ $('resetFilters')?.addEventListener('click',()=>{
+  ['fLocation','fType','fPeriod','fCrossing'].forEach(id=>{const el=$(id);if(el&&el.value!=='All'){el.value='All';el.dispatchEvent(new Event('change',{bubbles:true}));}});
+  const clr=$('bridgeSearchClear');if(clr&&clr.style.display!=='none')clr.click();
+ });
+ const tb=$('tableBody');
+ if(tb){
+  const mark=()=>{if(document.body.dataset.exmidRole==='guest')return;tb.querySelectorAll('tr:not([tabindex])').forEach(r=>{r.tabIndex=0;r.setAttribute('role','button');});};
+  new MutationObserver(mark).observe(tb,{childList:true});mark();
+  tb.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.tagName==='TR'){e.preventDefault();e.target.click();}});
+ }
+ /* Re-apply the warning symbols whenever the inventory table is redrawn (filter, sort, search). */
+ if(tb&&typeof refreshInventoryEventIndicators==='function'){
+  new MutationObserver(()=>refreshInventoryEventIndicators()).observe(tb,{childList:true});
+  refreshInventoryEventIndicators();
+ }
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  for(const sel of ['#eventPhotoModal.open #eventPhotoClose','#eventSummaryModal.open #eventSummaryClose','#recordDetailModal.open #recordDetailClose','#overlay.open #dClose']){
+   const b=document.querySelector(sel);if(b){b.click();break;}
+  }
+ });
+})();
+</script>
 </body>
 </html>
