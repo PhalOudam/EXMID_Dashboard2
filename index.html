@@ -1297,6 +1297,29 @@ tbody tr[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:
 /* ===== Active-event alert (warning symbol) in the inventory table ===== */
 .bridge-event-alert{font-size:12px;padding:2px 8px;gap:4px;border-color:#E8A592;background:#FFF1ED;color:#A83220}
 .bridge-event-alert .alert-symbol{font-size:14px}
+
+/* ===== Profile values wrap cleanly ===== */
+.profile-list .val{text-align:right;overflow-wrap:anywhere}
+
+/* ===== Event History: wrap text to the window width ===== */
+#dEvents{min-width:0;max-width:100%}
+#dEvents .dm-table-wrap{width:100%;max-width:100%;overflow-x:auto}
+#dEvents .event-summary-table{table-layout:fixed;width:100%}
+#dEvents .event-summary-table th,#dEvents .event-summary-table td{white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.5}
+#dEvents .event-summary-table th:nth-child(1){width:11%}
+#dEvents .event-summary-table th:nth-child(2){width:19%}
+#dEvents .event-summary-table th:nth-child(3){width:9%}
+#dEvents .event-summary-table th:nth-child(4){width:9%}
+#dEvents .event-summary-table th:nth-child(5){width:34%}
+#dEvents .event-summary-table th:nth-child(6){width:18%}
+@media(max-width:760px){#dEvents .event-summary-table{min-width:680px}#dEvents .event-summary-table th:nth-child(5){width:240px}}
+
+/* ===== Notifications: fit the screen on phones and tablets ===== */
+.notification-item{overflow-wrap:anywhere}
+@media(max-width:900px){
+ .notification-popover{position:fixed;left:10px;right:10px;top:var(--notif-top,72px);width:auto;max-height:calc(100vh - var(--notif-top,72px) - 14px);z-index:300}
+}
+.notification-actions{display:flex;gap:6px;align-items:center}
 </style>
 </head>
 
@@ -1421,7 +1444,7 @@ tbody tr[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:
         title="Click to refresh page"
     >
 
-    <h2>Mega Bridge Inventory Dashboard (V.01)</h2>
+    <h2>Mega Bridge Inventory Dashboard (V.02)</h2>
     </div>
 
     <p class="dept">Ministry of Public Works and Transport</p>
@@ -1477,7 +1500,7 @@ tbody tr[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:
         <button id="userProfileNav" class="header-action" type="button">My Profile</button>
         <div class="notification-wrap" id="notificationWrap">
           <button id="notificationBtn" class="header-action" type="button" aria-label="Notifications" title="Notifications">🔔<span id="notificationBadge"></span></button>
-          <div class="notification-popover" id="notificationPopover"><div class="notification-head"><span>Recent updates</span><button type="button" id="notificationMarkRead" class="dm-btn">Mark read</button></div><div id="notificationList"><div class="notification-item">No new updates.</div></div></div>
+          <div class="notification-popover" id="notificationPopover"><div class="notification-head"><span>Recent updates</span><span class="notification-actions"><button type="button" id="notificationMarkRead" class="dm-btn">Mark read</button><button type="button" id="notificationClear" class="dm-btn">Clear</button></span></div><div id="notificationList"><div class="notification-item">No new updates.</div></div></div>
         </div>
         <button id="signOutBtn" class="header-action" type="button">Sign Out</button>
       </div>
@@ -1738,7 +1761,7 @@ tbody tr[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:
 
   <div class="card table-card">
     <h3><span class="ttl-icon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/><rect x="12.5" y="2.5" width="7" height="7" rx="1"/><rect x="2.5" y="12.5" width="7" height="7" rx="1"/><rect x="12.5" y="12.5" width="7" height="7" rx="1"/></svg></span>Mega Bridges Under EXMID's Jurisdiction</h3>
-    <p class="hint">Click any row for full bridge details<span class="bridge-event-legend"><span class="legend-symbol" aria-hidden="true">⚠</span> Active event</span></p>
+    <p class="hint">Click on each bridge for more detailed information<span class="bridge-event-legend"><span class="legend-symbol" aria-hidden="true">⚠</span> Active event</span></p>
     <div class="table-scroll">
       <table>
         <thead>
@@ -1953,11 +1976,12 @@ function drawBarChart(containerId, labels, values, color, horizontal, unit){
       rect.appendChild(title);
       svg.appendChild(rect);
 
-      const valText = svgEl('text', {x:x+barW/2, y:y-4, 'text-anchor':'middle', 'font-size':'10', 'font-weight':'700', fill:'#101828'});
+      const big = containerId==='periodChart';
+      const valText = svgEl('text', {x:x+barW/2, y:y-4, 'text-anchor':'middle', 'font-size':big?'11':'10', 'font-weight':'700', fill:'#101828'});
       valText.textContent = val;
       svg.appendChild(valText);
 
-      const labelText = svgEl('text', {x:x+barW/2, y:padT+plotH+16, 'text-anchor':'middle', 'font-size':'9', fill:'#5B6472'});
+      const labelText = svgEl('text', {x:x+barW/2, y:padT+plotH+16, 'text-anchor':'middle', 'font-size':big?'10':'9', 'font-weight':big?'700':'400', fill:big?'#344054':'#5B6472'});
       labelText.textContent = label;
       svg.appendChild(labelText);
     });
@@ -2109,6 +2133,7 @@ function render(){
   const oldest = data.reduce((a,b)=> (a===null || b.year < a.year ? b : a), null);
   const newest = data.reduce((a,b)=> (a===null || b.year > a.year ? b : a), null);
 
+  const ageTxt = b => { const a = ageOf(b); return a < 1 ? 'less than 1 year old' : (a === 1 ? '1 year old' : a + ' years old'); };
   const profileItems = [
     ['Longest Bridge', longest ? `${longest.name} — ${longest.length} m` : '—'],
     ['Shortest Bridge', shortest ? `${shortest.name} — ${shortest.length} m` : '—'],
@@ -2116,8 +2141,8 @@ function render(){
     ['Highest No. of Span', highestSpanCount ? `${highestSpanCount.name} — ${highestSpanCount.spans} spans` : '—'],
     ['Largest Main Span', largestMainSpan && largestMainSpan.mainSpan ? `${largestMainSpan.name} — ${largestMainSpan.mainSpan} m` : '—'],
     ['Total Spans', Math.round(totalSpans)],
-    ['Oldest Bridge', oldest ? `${oldest.name} (${oldest.year})` : '—'],
-    ['Newest Bridge', newest ? `${newest.name} (${newest.year})` : '—'],
+    ['Oldest Bridge', oldest ? `${oldest.name} (${oldest.year}) · ${ageTxt(oldest)}` : '—'],
+    ['Newest Bridge', newest ? `${newest.name} (${newest.year}) · ${ageTxt(newest)}` : '—'],
   ];
   const pl = document.getElementById('profileList');
   pl.innerHTML = '';
@@ -3374,11 +3399,13 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
  const bell=$('notificationBtn'),popover=$('notificationPopover'),list=$('notificationList'),badge=$('notificationBadge');
  let notifications=[],channel=null;
  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
- function renderNotifications(){const unread=notifications.filter(n=>!n.is_read).length;badge.textContent=unread>99?'99+':String(unread);badge.style.display=unread?'block':'none';list.innerHTML=notifications.length?notifications.slice(0,30).map(n=>`<div class="notification-item ${n.is_read?'':'unread'}"><strong>${esc(n.title||'System update')}</strong>${esc(n.message||'')}<small>${n.created_at?new Date(n.created_at).toLocaleString():''}</small></div>`).join(''):'<div class="notification-item">No recent updates.</div>';}
+ function clearedAt(){try{return Number(localStorage.getItem('exmid_notifications_cleared_at')||0);}catch(e){return 0;}}
+ function renderNotifications(){const cutoff=clearedAt(),shown=notifications.filter(n=>!n.created_at||new Date(n.created_at).getTime()>cutoff),unread=shown.filter(n=>!n.is_read).length;badge.textContent=unread>99?'99+':String(unread);badge.style.display=unread?'block':'none';list.innerHTML=shown.length?shown.slice(0,30).map(n=>`<div class="notification-item ${n.is_read?'':'unread'}"><strong>${esc(n.title||'System update')}</strong>${esc(n.message||'')}<small>${n.created_at?new Date(n.created_at).toLocaleString():''}</small></div>`).join(''):'<div class="notification-item">No recent updates.</div>';}
  async function loadNotifications(){if(!['admin','editor'].includes(role()))return;const {data,error}=await client.from('system_notifications').select('*').order('created_at',{ascending:false}).limit(30);if(error){console.warn('Notifications unavailable:',error.message);return;}notifications=data||[];renderNotifications();}
  bell?.addEventListener('click',()=>popover.classList.toggle('open'));
  document.addEventListener('click',e=>{if(!$('notificationWrap')?.contains(e.target))popover?.classList.remove('open');});
  $('notificationMarkRead')?.addEventListener('click',async()=>{const ids=notifications.filter(n=>!n.is_read).map(n=>n.id);if(!ids.length)return;const {error}=await client.from('system_notifications').update({is_read:true}).in('id',ids);if(error){alert('Unable to mark notifications as read: '+error.message);return;}notifications=notifications.map(n=>({...n,is_read:true}));renderNotifications();});
+ $('notificationClear')?.addEventListener('click',()=>{const latest=Math.max(0,...notifications.map(n=>n.created_at?new Date(n.created_at).getTime():0));try{localStorage.setItem('exmid_notifications_cleared_at',String(latest||Date.now()));}catch(e){}renderNotifications();});
  function initRoleUI(){const r=role(),isAdmin=r==='admin',isStaff=['admin','editor'].includes(r);$('dataManagementNav').style.display=isStaff?'inline-block':'none';$('userManagementNav').style.display=isAdmin?'inline-block':'none';profileNav.style.display='inline-block';$('notificationWrap').style.display=isStaff?'block':'none';$('dmActivityLogsTab').style.display=isAdmin?'':'none';if(isStaff){loadNotifications();if(!channel){channel=client.channel('exmid-notifications').on('postgres_changes',{event:'INSERT',schema:'public',table:'system_notifications'},payload=>{notifications=[payload.new,...notifications].slice(0,30);renderNotifications();}).subscribe();}}else if(channel){client.removeChannel(channel);channel=null;}}
  const observer=new MutationObserver(initRoleUI);observer.observe(document.body,{attributes:true,attributeFilter:['data-exmid-role']});window.addEventListener('exmid:dashboard-ready',initRoleUI);initRoleUI();
 })();
@@ -3398,6 +3425,12 @@ window.addEventListener('exmid:dashboard-ready',()=>{if(!dashboardDataLoaded)loa
   new MutationObserver(mark).observe(tb,{childList:true});mark();
   tb.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.tagName==='TR'){e.preventDefault();e.target.click();}});
  }
+ /* Place the notification panel just under the bell on small screens. */
+ const bell=$('notificationBtn'),pop=$('notificationPopover');
+ const placePop=()=>{if(bell)document.documentElement.style.setProperty('--notif-top',Math.round(bell.getBoundingClientRect().bottom+8)+'px');};
+ bell?.addEventListener('click',placePop);
+ window.addEventListener('resize',placePop);
+ window.addEventListener('scroll',()=>{if(pop&&pop.classList.contains('open'))placePop();},{passive:true});
  /* Re-apply the warning symbols whenever the inventory table is redrawn (filter, sort, search). */
  if(tb&&typeof refreshInventoryEventIndicators==='function'){
   new MutationObserver(()=>refreshInventoryEventIndicators()).observe(tb,{childList:true});
